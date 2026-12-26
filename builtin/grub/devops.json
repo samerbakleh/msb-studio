@@ -1,0 +1,12 @@
+{
+  "title": "On Call",
+  "theme": "mint",
+  "layout": "terminal",
+  "command": "kubectl get sleep",
+  "lines": [
+    "[ ok ] pager armed",
+    "No resources found in night namespace.",
+    "[wait] pick a node"
+  ],
+  "wallpaper": ""
+}

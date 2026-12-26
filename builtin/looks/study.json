@@ -1,0 +1,11 @@
+{
+  "title": "دراسة",
+  "message": "سكّرت الإشعارات. ركّز يا بطل 📚",
+  "theme": "blueteam",
+  "prompts": "minimal",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'none'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'none'",
+    "/org/gnome/desktop/notifications/show-banners": "false"
+  }
+}

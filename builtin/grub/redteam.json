@@ -1,0 +1,12 @@
+{
+  "title": "Red Team",
+  "theme": "redteam",
+  "layout": "side",
+  "command": "nmap --ask-nicely localhost",
+  "lines": [
+    "[ + ] target: this laptop",
+    "[ + ] scope: signed, probably",
+    "[ ? ] choose your exploit"
+  ],
+  "wallpaper": ""
+}

@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""deck: the studio's library from the terminal. Run it without arguments for help."""
+import pathlib
+import random
+import sys
+import time
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from studio import apply, importers, library  # noqa: E402
+from studio.colours import is_colour  # noqa: E402
+
+CYAN, GREEN, YELLOW, RED, DIM, RESET = (f'\033[{code}m' for code in (36, 32, 33, 31, 90, 0))
+
+# command: kind in the library
+KINDS = {'look': 'looks', 'theme': 'themes', 'wallpaper': 'wallpapers', 'open': 'animations', 'close': 'animations', 'screen': 'screens',
+         'palette': 'palettes', 'prompt': 'prompts', 'buttons': 'buttons', 'icons': 'icons', 'cursor': 'cursors', 'font': 'fonts'}
+
+EXCUSES = [
+    'It works on my machine.', 'It is always DNS.', 'The cache needs time to believe in itself.',
+    'Somebody ran it on Friday.', 'The intern was a cron job.', 'It is not a bug, it is a surprise feature.',
+    'The certificate expired, like my patience.', 'Kubernetes moved it. Nobody knows where.',
+    'The logs were too shy to say anything.', 'We scaled to zero. Including the team.',
+]
+
+HELP = f"""{CYAN}deck{RESET}  the studio from the terminal
+
+  deck studio              open the studio window
+  deck list KIND           what is in the library: {', '.join(KINDS)}
+  deck KIND NAME           use it, for example: deck theme matrix, deck open portal
+  deck theme '#ff8800'     a theme from one colour
+  deck colours             a theme from the current wallpaper
+  deck add FILE_OR_LINK    import something
+  deck save NAME           keep the desktop as it is now as a look
+  deck rain                full screen effect, any key stops it
+
+  deck hack [TARGET]       Hollywood hacking. Nothing real happens.
+  deck deploy              a deployment as it really feels. Nothing real happens.
+  deck excuse              a reason for the outage"""
+
+
+def show(kind):
+    if kind not in KINDS:
+        sys.exit(f"{RED}No '{kind}'.{RESET} Kinds: {', '.join(KINDS)}")
+    used = apply.in_use(KINDS[kind], kind)
+    for item in library.items(KINDS[kind]):
+        print(f"{GREEN + '*' if item.name == used else ' '} {item.name:<28}{RESET}{DIM}{item.title}{RESET}")
+
+
+def use(kind, name):
+    if kind == 'theme' and is_colour(name):
+        apply.own_colour(name)
+    elif kind in ('open', 'close') and name in ('none', 'random'):
+        apply.animation(name, kind)
+    else:
+        item = library.get(KINDS[kind], name)
+        if not item:
+            sys.exit(f"{RED}No {kind} '{name}'.{RESET} See: deck list {kind}")
+        apply.APPLY[KINDS[kind]](item, *([kind] if kind in ('open', 'close') else []))
+    print(f'{GREEN}done{RESET} {kind} {name}')
+
+
+def add(source):
+    try:
+        items = importers.from_link(source) if source.startswith('http') else importers.from_path(source)
+    except (*importers.KNOWN_PROBLEMS, OSError) as problem:
+        sys.exit(f'{RED}{problem}{RESET}')
+    for item in items:
+        print(f'{GREEN}added{RESET} {item.kind}: {item.name}')
+
+
+def save(name):
+    item = apply.current_look(name)
+    print(f'{GREEN}saved{RESET} deck look {item.name}')
+
+
+def studio():
+    from studio.app import main as open_window
+    sys.argv = sys.argv[:1]
+    open_window()
+
+
+def progress(label, seconds, colour=CYAN):
+    width = 28
+    for step in range(width + 1):
+        print(f"\r  {label:<34}{colour}{'█' * step}{DIM}{'░' * (width - step)}{RESET} {step * 100 // width:3}%", end='', flush=True)
+        time.sleep(seconds / width)
+    print()
+
+
+def hack(target='the-coffee-machine'):
+    print(f'{RED}// SIMULATION. No packet leaves this laptop.{RESET}\n')
+    for _ in range(14):
+        print(GREEN + ' '.join(f'{random.getrandbits(32):08x}' for _ in range(8)) + RESET)
+        time.sleep(0.05)
+    print()
+    for label in (f'locating {target[:20]}', 'bypassing the mainframe', 'reversing the polarity', 'downloading more RAM'):
+        progress(label, random.uniform(0.4, 0.9), GREEN)
+    print(f'\n  {GREEN}ACCESS GRANTED{RESET}  {DIM}password was: admin123{RESET}')
+
+
+def deploy():
+    print(f'{DIM}// simulation, nothing is deployed{RESET}\n')
+    steps = [
+        ('lint', 'passed', '3 warnings, we do not talk about them'), ('unit tests', 'passed', '1 test, it is assertTrue(true)'),
+        ('docker build', 'passed', 'image is only 4.2 GB'), ('push to staging', 'skipped', 'staging is on fire'),
+        ('deploy to production', 'passed', 'on a Friday, brave'), ('health check', 'passed', 'it answered 200, body: "error"'),
+    ]
+    for name, result, note in steps:
+        for frame in '⠋⠙⠹⠸⠼⠴⠦⠧':
+            print(f'\r  {CYAN}{frame}{RESET} {name}', end='', flush=True)
+            time.sleep(0.05)
+        mark = f'{GREEN}✔{RESET}' if result == 'passed' else f'{YELLOW}●{RESET}'
+        print(f'\r  {mark} {name:<24}{DIM}{note}{RESET}')
+    print(f'\n  {GREEN}Shipped.{RESET} Phone off, laptop closed, good luck.')
+
+
+def excuse():
+    print(f'{YELLOW}{random.choice(EXCUSES)}{RESET}')
+
+
+COMMANDS = {
+    'studio': studio, 'list': show, 'add': add, 'save': save, 'colours': apply.colours_from_wallpaper,
+    'rain': lambda: apply.tell_shell('rain'), 'intro': lambda: apply.tell_shell('intro'),
+    'hack': hack, 'deploy': deploy, 'excuse': excuse,
+}
+
+
+def main():
+    command, *arguments = sys.argv[1:] or ['help']
+    try:
+        if command in KINDS and arguments:
+            use(command, arguments[0])
+        elif command in COMMANDS and (arguments or command not in ('list', 'add', 'save')):
+            COMMANDS[command](*arguments[:1] if command in ('list', 'add', 'save', 'hack') else ())
+        else:
+            print(HELP)
+            sys.exit(0 if command in ('help', '-h', '--help') else 2)
+    except KeyboardInterrupt:
+        print(RESET)
+
+
+if __name__ == '__main__':
+    main()

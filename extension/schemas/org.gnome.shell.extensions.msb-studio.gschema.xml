@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.msb-studio" path="/org/gnome/shell/extensions/msb-studio/">
+    <!-- Look -->
+    <key name="theme" type="s"><default>'msb'</default><summary>Theme name in the library</summary></key>
+    <key name="sync-apps" type="b"><default>true</default><summary>Colour apps, icons and the terminal too</summary></key>
+    <key name="sync-wallpaper" type="b"><default>true</default><summary>Change the wallpaper with the theme</summary></key>
+    <key name="surface-opacity" type="i"><range min="40" max="100"/><default>94</default><summary>Bar and menu opacity</summary></key>
+    <key name="corner-radius" type="i"><range min="0" max="30"/><default>18</default><summary>Corner radius</summary></key>
+    <key name="auto-colour" type="b"><default>false</default><summary>Take the colours from the wallpaper</summary></key>
+    <key name="look" type="s"><default>''</default><summary>Last chosen look</summary></key>
+    <key name="button-style" type="s"><default>'circles'</default><summary>Window button style</summary></key>
+    <key name="grub" type="s"><default>''</default><summary>Boot screen installed by the studio</summary></key>
+    <!-- Window animations -->
+    <key name="open-effect" type="s"><default>'hexagons'</default><summary>Effect when a window opens</summary></key>
+    <key name="close-effect" type="s"><default>'glitch'</default><summary>Effect when a window closes</summary></key>
+    <key name="effect-duration" type="i"><range min="100" max="1500"/><default>450</default><summary>Effect length in milliseconds</summary></key>
+    <key name="screen-effect" type="s"><default>'rain'</default><summary>Full screen effect</summary></key>
+    <!-- Bar -->
+    <key name="bar-side" type="s"><default>'left'</default><summary>left or right</summary></key>
+    <key name="show-net" type="b"><default>true</default><summary>Network speed</summary></key>
+    <key name="show-cpu" type="b"><default>true</default><summary>CPU</summary></key>
+    <key name="show-ram" type="b"><default>true</default><summary>Memory</summary></key>
+    <key name="show-day" type="b"><default>true</default><summary>Data used today</summary></key>
+    <!-- Smart alerts -->
+    <key name="smart-alerts" type="b"><default>true</default><summary>Heat, memory, battery and network alerts</summary></key>
+    <key name="heat-limit" type="i"><range min="70" max="105"/><default>95</default><summary>CPU temperature that triggers an alert</summary></key>
+    <key name="bedtime" type="b"><default>true</default><summary>Late night reminder</summary></key>
+    <!-- Fun -->
+    <key name="login-show" type="b"><default>true</default><summary>Hacker intro after login</summary></key>
+    <key name="terminal-greeting" type="b"><default>true</default><summary>A line of humour in new terminals</summary></key>
+    <key name="prompt-style" type="s"><default>'msb'</default><summary>Prompt name in the library</summary></key>
+    <!-- Other programs ask for an action by writing here, for example "rain|1700000000" -->
+    <key name="command" type="s"><default>''</default><summary>Last requested action</summary></key>
+    <!-- Shortcuts -->
+    <key name="key-next-theme" type="as"><default><![CDATA[['<Super>F9']]]></default><summary>Next theme</summary></key>
+    <key name="key-rain" type="as"><default><![CDATA[['<Super>F10']]]></default><summary>Full screen effect</summary></key>
+    <key name="key-next-scene" type="as"><default><![CDATA[['<Super>F11']]]></default><summary>Next look</summary></key>
+    <key name="key-settings" type="as"><default><![CDATA[['<Super>F12']]]></default><summary>Open the studio</summary></key>
+  </schema>
+</schemalist>

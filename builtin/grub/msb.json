@@ -1,0 +1,13 @@
+{
+  "title": "MSB",
+  "theme": "msb",
+  "layout": "terminal",
+  "command": "./choose-your-destiny.sh",
+  "lines": [
+    "[ ok ] firmware is awake",
+    "[ ok ] coffee mounted on /dev/hand",
+    "[ ok ] no Friday deploys scheduled",
+    "[wait] human, please choose"
+  ],
+  "wallpaper": ""
+}

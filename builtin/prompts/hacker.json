@@ -1,0 +1,4 @@
+{
+  "title": "مخترق",
+  "template": "<green>[<red>☠ {user}<green>]─[<accent>{dir}<green>]{git}<red>{error}</>\n<green>└──╼ <status>{symbol}</> "
+}

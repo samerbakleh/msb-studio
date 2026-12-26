@@ -1,0 +1,11 @@
+{
+  "title": "عرض",
+  "message": "وضع العرض: لا إشعارات محرجة 🎤",
+  "theme": "msb",
+  "prompts": "msb",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'hologram'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'hexagons'",
+    "/org/gnome/desktop/notifications/show-banners": "false"
+  }
+}

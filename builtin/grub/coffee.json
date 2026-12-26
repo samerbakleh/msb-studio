@@ -1,0 +1,13 @@
+{
+  "title": "Coffee First",
+  "theme": "amber",
+  "layout": "terminal",
+  "command": "brew install patience",
+  "lines": [
+    "[ ok ] water",
+    "[ ok ] beans",
+    "[fail] sleep",
+    "[wait] human, please choose"
+  ],
+  "wallpaper": ""
+}

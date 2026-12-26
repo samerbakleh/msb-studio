@@ -1,0 +1,12 @@
+{
+  "title": "مربعات نيون",
+  "colours": [
+    "#7fe0b4",
+    "#38b4c5",
+    "#ff5ccd"
+  ],
+  "radius": 3,
+  "glyph": "always",
+  "outline": true,
+  "size": 20
+}

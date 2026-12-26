@@ -1,0 +1,4 @@
+{
+  "title": "لامدا",
+  "template": "<purple><bold>λ</> <accent>{folder}</><green>{git}</> <status>→</> "
+}

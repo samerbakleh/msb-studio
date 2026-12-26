@@ -1,0 +1,12 @@
+{
+  "title": "إشارات مرور",
+  "colours": [
+    "#febc2e",
+    "#28c840",
+    "#ff5f57"
+  ],
+  "radius": 99,
+  "glyph": "hover",
+  "outline": false,
+  "size": 16
+}

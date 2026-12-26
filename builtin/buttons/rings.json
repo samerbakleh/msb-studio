@@ -1,0 +1,12 @@
+{
+  "title": "حلقات نيون",
+  "colours": [
+    "#ffc14d",
+    "#38b4c5",
+    "#ff5c6c"
+  ],
+  "radius": 99,
+  "glyph": "always",
+  "outline": true,
+  "size": 20
+}

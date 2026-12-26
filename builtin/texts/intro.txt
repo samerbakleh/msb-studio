@@ -1,0 +1,9 @@
+$ whoami
+{user}  (access level: root, in spirit)
+$ ./boot-checks.sh
+[ ok ] kernel {os} loaded
+[ ok ] {ram} GB of RAM free, the browser has not noticed yet
+[ ok ] cpu at {temp}°, coffee at 80°
+[ ok ] tunnel: {vpn}
+[ ok ] it works on this machine
+> welcome back.

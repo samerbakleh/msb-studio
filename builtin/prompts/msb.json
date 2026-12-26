@@ -1,0 +1,4 @@
+{
+  "title": "MSB، سطرين",
+  "template": "<dim>╭─ <accent><bold>{dir}</><green>{git}<red>{error}</>\n<dim>╰─<status>❯</> "
+}

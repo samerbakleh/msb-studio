@@ -1,0 +1,4 @@
+{
+  "title": "ستايل Kali",
+  "template": "<accent>┌──(<blue><bold>{user}㉿{host}</><accent>)-[</><bold>{dir}</><accent>]<green>{git}<red>{error}</>\n<accent>└─<status><bold>{symbol}</> "
+}

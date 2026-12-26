@@ -1,0 +1,4 @@
+{
+  "title": "مناوبة",
+  "template": "<dim>[{time}]</> <yellow>⎈ {host}</> <accent><bold>{dir}</><green>{git}<red>{error}</>\n<status>▶</> "
+}

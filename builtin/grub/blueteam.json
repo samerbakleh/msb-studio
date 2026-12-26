@@ -1,0 +1,12 @@
+{
+  "title": "Blue Team",
+  "theme": "blueteam",
+  "layout": "side",
+  "command": "watch -n1 who-is-knocking",
+  "lines": [
+    "[ ok ] logs are being ignored",
+    "[ ok ] 0 alerts read",
+    "[wait] defend something"
+  ],
+  "wallpaper": ""
+}

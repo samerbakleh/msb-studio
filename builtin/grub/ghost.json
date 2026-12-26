@@ -1,0 +1,10 @@
+{
+  "title": "boot",
+  "theme": "ghost",
+  "layout": "center",
+  "command": "exec linux",
+  "lines": [
+    "less is more"
+  ],
+  "wallpaper": ""
+}

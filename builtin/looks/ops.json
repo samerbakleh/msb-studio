@@ -1,0 +1,11 @@
+{
+  "title": "مناوبة سيرفرات",
+  "message": "الـpager معك الليلة 📟",
+  "theme": "mint",
+  "prompts": "devops",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'laser'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'static'",
+    "/org/gnome/desktop/notifications/show-banners": "true"
+  }
+}

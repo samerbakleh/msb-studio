@@ -1,0 +1,12 @@
+{
+  "title": "مربعات",
+  "colours": [
+    "#e5c07b",
+    "#61afef",
+    "#e06c75"
+  ],
+  "radius": 4,
+  "glyph": "always",
+  "outline": false,
+  "size": 18
+}

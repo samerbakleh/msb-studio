@@ -1,0 +1,12 @@
+{
+  "title": "نقاط صغيرة",
+  "colours": [
+    "#ffb02e",
+    "#6ea8ff",
+    "#ff4d5e"
+  ],
+  "radius": 99,
+  "glyph": "never",
+  "outline": false,
+  "size": 14
+}

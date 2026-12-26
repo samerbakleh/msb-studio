@@ -1,0 +1,11 @@
+{
+  "title": "هاكر",
+  "message": "النظارة السودا جاهزة 😎",
+  "theme": "matrix",
+  "prompts": "kali",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'matrix'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'glitch'",
+    "/org/gnome/desktop/notifications/show-banners": "true"
+  }
+}

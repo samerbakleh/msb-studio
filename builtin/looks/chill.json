@@ -1,0 +1,11 @@
+{
+  "title": "روقان",
+  "message": "القهوة عليك ☕",
+  "theme": "synthwave",
+  "prompts": "lambda",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'burn'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'crt'",
+    "/org/gnome/desktop/notifications/show-banners": "true"
+  }
+}

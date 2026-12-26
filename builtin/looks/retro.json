@@ -1,0 +1,11 @@
+{
+  "title": "تيرمنال جدّو",
+  "message": "أهلاً بعام 1983 📼",
+  "theme": "retro",
+  "prompts": "classic",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'crt'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'static'",
+    "/org/gnome/desktop/notifications/show-banners": "true"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "title": "دوائر ملونة",
+  "colours": [
+    "#fd9d2b",
+    "#5b95f7",
+    "#f2545b"
+  ],
+  "radius": 99,
+  "glyph": "always",
+  "outline": false,
+  "size": 18
+}

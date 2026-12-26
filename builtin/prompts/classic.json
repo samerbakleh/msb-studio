@@ -1,0 +1,4 @@
+{
+  "title": "كلاسيك",
+  "template": "<green><bold>{user}@{host}</>:<blue><bold>{dir}</>{symbol} "
+}

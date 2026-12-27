@@ -8,6 +8,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {COMMON, names, shader} from './library.js';
 
 const EFFECT_NAME = 'msb-studio';
+const PROGRESS = `@effects.${EFFECT_NAME}.progress`;
 const classes = new Map();
 
 // The shell keeps one compiled shader per class, so every effect needs its own class.
@@ -86,6 +87,7 @@ export class WindowAnimator {
     disable() {
         // Deleting our own property uncovers the original method again.
         delete Main.wm._shouldAnimateActor;
+        global.get_window_actors().forEach(actor => this._stop(actor));
     }
 
     // Shows the opening effect on a window that is already open.
@@ -112,7 +114,7 @@ export class WindowAnimator {
                 this._play(actor, EffectClass, opening, options.onStopped);
             } catch (e) {
                 console.warn(`MSB Studio: effect failed, using the normal animation: ${e.message}`);
-                actor.remove_effect_by_name(EFFECT_NAME);
+                this._stop(actor);
                 actor.ease(options);
             }
         };
@@ -126,14 +128,20 @@ export class WindowAnimator {
         return effectClass('animations', name);
     }
 
-    _play(actor, EffectClass, opening, onStopped) {
+    // Removing an effect while its animation still runs crashes the whole shell, so the animation always goes first.
+    _stop(actor) {
+        actor.remove_transition(PROGRESS);
         actor.remove_effect_by_name(EFFECT_NAME);
+    }
+
+    _play(actor, EffectClass, opening, onStopped) {
+        this._stop(actor);
         const effect = new EffectClass(this._getAccent());
         actor.add_effect_with_name(EFFECT_NAME, effect);
         effect.progress = opening ? 0 : 1;
         actor.set({opacity: 255, scale_x: 1, scale_y: 1});
 
-        actor.ease_property(`@effects.${EFFECT_NAME}.progress`, opening ? 1 : 0, {
+        actor.ease_property(PROGRESS, opening ? 1 : 0, {
             duration: this._settings.get_int('effect-duration'),
             mode: opening ? Clutter.AnimationMode.EASE_OUT_SINE : Clutter.AnimationMode.EASE_IN_SINE,
             onStopped: () => {

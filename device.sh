@@ -44,7 +44,7 @@ if [ -n "$lines" ]; then
     cat > "$UNIT_FILE" <<END
 [Unit]
 Description=MSB Studio: processor speed and battery limits
-After=systemd-modules-load.service thermald.service power-profiles-daemon.service
+After=systemd-modules-load.service thermald.service
 
 [Service]
 Type=oneshot

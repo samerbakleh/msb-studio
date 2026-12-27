@@ -13,6 +13,18 @@ export function readFile(path) {
     }
 }
 
+function readInBackground(path, cancellable) {
+    return new Promise(resolve => {
+        Gio.File.new_for_path(path).load_contents_async(cancellable, (file, result) => {
+            try {
+                resolve(decoder.decode(file.load_contents_finish(result)[1]).trim());
+            } catch {
+                resolve(null);
+            }
+        });
+    });
+}
+
 function readNumber(path) {
     const text = readFile(path);
     return text === null || text === '' ? null : Number(text);
@@ -129,6 +141,7 @@ export class SystemStats {
     constructor() {
         this._cpu = null;
         this._tempPath = this._findCpuTemp();
+        this._batteryState = null;
         this._battery = listDir('/sys/class/power_supply').find(n => n.startsWith('BAT'));
     }
 
@@ -181,17 +194,26 @@ export class SystemStats {
         return parseInt(readFile('/proc/uptime') ?? '0');
     }
 
+    // The last known state. Some laptops need a tenth of a second to answer, which would freeze
+    // the whole desktop, so the files are read in the background by refreshBattery().
     battery() {
-        if (!this._battery)
-            return null;
-        const base = `/sys/class/power_supply/${this._battery}`;
-        const power = readNumber(`${base}/power_now`);
-        const current = readNumber(`${base}/current_now`);
-        const voltage = readNumber(`${base}/voltage_now`);
-        return {
-            percent: readNumber(`${base}/capacity`),
-            status: readFile(`${base}/status`),
-            watts: (power ?? current * voltage / 1e6) / 1e6,
+        return this._batteryState;
+    }
+
+    async refreshBattery(cancellable) {
+        if (!this._battery || this._readingBattery)
+            return;
+        this._readingBattery = true;
+        const files = ['capacity', 'status', 'power_now', 'current_now', 'voltage_now'];
+        const [percent, status, power, current, voltage] = await Promise.all(files.map(name =>
+            readInBackground(`/sys/class/power_supply/${this._battery}/${name}`, cancellable)));
+        this._readingBattery = false;
+        if (percent === null || status === null)
+            return;
+        this._batteryState = {
+            percent: Number(percent),
+            status,
+            watts: (power === null ? current * voltage / 1e6 : Number(power)) / 1e6,
         };
     }
 

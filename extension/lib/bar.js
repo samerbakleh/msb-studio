@@ -13,6 +13,7 @@ import {currentTheme, names, title, toRgb} from './library.js';
 
 const TICK_SECONDS = 1;
 const SAVE_EVERY = 60;      // ticks
+const BATTERY_EVERY = 30;    // ticks
 const DETAILS_EVERY = 3;    // ticks, only while the menu is open
 const GRAPH_POINTS = 60;
 const MAX_LOOKS = 5;
@@ -219,6 +220,8 @@ class DeckIndicator extends PanelMenu.Button {
         this._setPanel('ram', `${pad(Math.round(ramPercent), 2)}%`, level(ramPercent, 75, 90));
         this._setPanel('use', pad(formatBytes(today[0] + today[1]), 5));
 
+        if (this._ticks % BATTERY_EVERY === 0)
+            this._stats.refreshBattery(this._cancellable);
         this._onSample({
             temp: this._temp,
             ram: ramPercent,

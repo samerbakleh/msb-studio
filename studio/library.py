@@ -9,7 +9,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import paths
-from .colours import read_palette
+from .art import STYLE_TITLES
+from .colours import palette_from_theme, read_palette
 from .shaders import title_of
 
 IMAGES = {'.png', '.jpg', '.jpeg', '.webp'}
@@ -99,8 +100,16 @@ def delete(item):
 
 def _wallpapers():
     files = [p for p in paths.WALLPAPERS.glob('*') if p.suffix.lower() in IMAGES]
-    return [Item('wallpapers', p.name, p.stem.replace('deck-', '').replace('-', ' ').title(), p, False)
+    return [Item('wallpapers', p.name, re.sub(r'^(deck|msb|my)-|-[0-9a-f]{6,12}$', '', p.stem).replace('-', ' ').title(), p, False)
             for p in sorted(files, key=lambda p: p.stat().st_mtime, reverse=True)]
+
+
+def drawings(theme):
+    """Every kind of drawing in the colours of one theme. The full picture is only made when somebody chooses it."""
+    colours = {key: theme.data[key] for key in ('accent', 'second', 'surface', 'text')}
+    code = (colours['accent'] + colours['surface']).replace('#', '')
+    return [Item('wallpapers', f'msb-{theme.name}-{style}-{code}.png', title, theme.path, True, {'style': style, 'theme': colours})
+            for style, title in STYLE_TITLES.items()]
 
 
 def _grub():
@@ -120,6 +129,9 @@ def _palettes():
         palette = read_palette(path)
         if palette:
             result.append(Item('palettes', path.stem, palette[0], path, not path.stem.startswith('my-'), palette[1]))
+    ready = {item.name for item in result}
+    result += [Item('palettes', f'deck-{theme.name}', theme.title, theme.path, True, palette_from_theme(theme.data))
+               for theme in items('themes') if f'deck-{theme.name}' not in ready and 'accent' in theme.data]
     return sorted(result, key=lambda item: item.builtin)
 
 

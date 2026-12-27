@@ -1,0 +1,4 @@
+{
+  "title": "ساعة",
+  "template": "<dim>{time}</> <accent>{dir}</><green>{git}</><red>{error}</> <status>›</> "
+}

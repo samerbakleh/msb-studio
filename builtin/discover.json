@@ -1,0 +1,463 @@
+[
+ {
+  "name": "icons",
+  "title": "الأيقونات",
+  "icon": "view-app-grid-symbolic",
+  "help": "بعد التركيب بتلاقيها بصفحة الأيقونات.",
+  "things": [
+   {
+    "title": "Papirus",
+    "note": "الأشهر على لينكس، وبتغطي تقريباً كل التطبيقات",
+    "page": "https://github.com/PapirusDevelopmentTeam/papirus-icon-theme",
+    "stars": 8300,
+    "apt": "papirus-icon-theme"
+   },
+   {
+    "title": "Flat Remix",
+    "note": "مسطحة وألوانها قوية",
+    "page": "https://github.com/daniruiz/flat-remix",
+    "stars": 1770
+   },
+   {
+    "title": "MoreWaita",
+    "note": "بتكمّل أيقونات GNOME الأصلية بنفس روحها",
+    "page": "https://github.com/somepaulo/MoreWaita",
+    "stars": 1140
+   },
+   {
+    "title": "Numix Circle",
+    "note": "كل الأيقونات دوائر",
+    "page": "https://github.com/numixproject/numix-icon-theme-circle",
+    "stars": 940,
+    "apt": "numix-icon-theme-circle"
+   },
+   {
+    "title": "Moka",
+    "note": "زوايا مدورة وستايل ناعم",
+    "page": "https://github.com/snwh/moka-icon-theme",
+    "stars": 470,
+    "apt": "moka-icon-theme"
+   },
+   {
+    "title": "elementary",
+    "note": "مرتبة وهادية، من نظام elementary OS",
+    "page": "https://github.com/elementary/icons",
+    "apt": "elementary-icon-theme"
+   }
+  ]
+ },
+ {
+  "name": "cursors",
+  "title": "مؤشر الماوس",
+  "icon": "input-mouse-symbolic",
+  "help": "بعد التركيب بتلاقيها بصفحة مؤشر الماوس.",
+  "things": [
+   {
+    "title": "Capitaine",
+    "note": "مستوحى من ماك",
+    "page": "https://github.com/keeferrourke/capitaine-cursors",
+    "stars": 1270
+   },
+   {
+    "title": "phinger",
+    "note": "واضح ومدروس كتير، وبأحجام كبيرة",
+    "page": "https://github.com/phisch/phinger-cursors",
+    "stars": 840
+   },
+   {
+    "title": "Bibata",
+    "note": "مدوّر وناعم، ومن أكتر المؤشرات استخداماً",
+    "page": "https://github.com/ful1e5/Bibata_Cursor",
+    "apt": "bibata-cursor-theme"
+   },
+   {
+    "title": "Breeze",
+    "note": "مؤشر KDE النضيف",
+    "page": "https://github.com/KDE/breeze",
+    "apt": "breeze-cursor-theme"
+   },
+   {
+    "title": "ComixCursors",
+    "note": "ستايل كوميكس",
+    "page": "https://packages.ubuntu.com/search?keywords=comixcursors",
+    "apt": "comixcursors-righthanded"
+   }
+  ]
+ },
+ {
+  "name": "grub",
+  "title": "شاشات GRUB",
+  "icon": "computer-symbolic",
+  "help": "نزّل الملف من صفحة المشروع واسحبه على التطبيق.",
+  "things": [
+   {
+    "title": "Gorgeous GRUB",
+    "note": "مجموعة كبيرة لأحلى ثيمات GRUB، ابدأ منها",
+    "page": "https://github.com/Jacksaur/Gorgeous-GRUB",
+    "stars": 6290
+   },
+   {
+    "title": "Minegrub",
+    "note": "قائمة Minecraft",
+    "page": "https://github.com/Lxtharia/minegrub-theme",
+    "stars": 4670
+   },
+   {
+    "title": "Distro themes",
+    "note": "ثيم لكل توزيعة، ومنهن Ubuntu",
+    "page": "https://github.com/AdisonCavani/distro-grub-themes",
+    "stars": 1180
+   },
+   {
+    "title": "Fallout",
+    "note": "تيرمنال أخضر من اللعبة",
+    "page": "https://github.com/shvchk/fallout-grub-theme",
+    "stars": 1090
+   },
+   {
+    "title": "Catppuccin",
+    "note": "ألوان باستيل",
+    "page": "https://github.com/catppuccin/grub",
+    "stars": 660
+   },
+   {
+    "title": "DedSec",
+    "note": "هكر، من لعبة Watch Dogs",
+    "page": "https://github.com/VandalByte/dedsec-grub2-theme",
+    "stars": 565
+   },
+   {
+    "title": "CyberGRUB-2077",
+    "note": "سايبربانك",
+    "page": "https://github.com/adnksharp/CyberGRUB-2077",
+    "stars": 255
+   },
+   {
+    "title": "Evangelion",
+    "note": "من الأنمي",
+    "page": "https://github.com/Aleph1-9012/Evangelion",
+    "stars": 230
+   }
+  ]
+ },
+ {
+  "name": "fonts",
+  "title": "الخطوط",
+  "icon": "preferences-desktop-font-symbolic",
+  "help": "بعد التركيب بتلاقيها بصفحة الخطوط.",
+  "things": [
+   {
+    "title": "Nerd Fonts",
+    "note": "كل خطوط الكود المشهورة مع رموز البار والتيرمنال. نزّل ملف واسحبه",
+    "page": "https://www.nerdfonts.com/font-downloads"
+   },
+   {
+    "title": "JetBrains Mono",
+    "note": "خط JetBrains للكود",
+    "page": "https://github.com/JetBrains/JetBrainsMono",
+    "apt": "fonts-jetbrains-mono"
+   },
+   {
+    "title": "Fira Code",
+    "note": "رموز الكود بتلزق ببعضها بشكل حلو",
+    "page": "https://github.com/tonsky/FiraCode",
+    "apt": "fonts-firacode"
+   },
+   {
+    "title": "Cascadia Code",
+    "note": "خط Windows Terminal",
+    "page": "https://github.com/microsoft/cascadia-code",
+    "apt": "fonts-cascadia-code"
+   },
+   {
+    "title": "Hack",
+    "note": "واضح بالأحجام الصغيرة",
+    "page": "https://github.com/source-foundry/Hack",
+    "apt": "fonts-hack"
+   },
+   {
+    "title": "IBM Plex",
+    "note": "رسمي وأنيق، وفيه عربي",
+    "page": "https://github.com/IBM/plex",
+    "apt": "fonts-ibm-plex"
+   }
+  ]
+ },
+ {
+  "name": "extensions",
+  "title": "إضافات GNOME",
+  "icon": "application-x-addon-symbolic",
+  "help": "GNOME بيسألك قبل ما يركّب، وبيرفض أي إضافة ما بتدعم إصدارك.",
+  "things": [
+   {
+    "title": "PaperWM",
+    "note": "نوافذ جنب بعض على شريط بتمشي فيه",
+    "page": "https://extensions.gnome.org/extension/6099/paperwm/",
+    "stars": 4420,
+    "uuid": "paperwm@paperwm.github.com"
+   },
+   {
+    "title": "GSConnect",
+    "note": "موبايلك مع اللابتوب: إشعارات وملفات ونسخ ولصق",
+    "page": "https://extensions.gnome.org/extension/1319/gsconnect/",
+    "stars": 3780,
+    "uuid": "gsconnect@andyholmes.github.io"
+   },
+   {
+    "title": "Burn My Windows",
+    "note": "أشهر حركات للنوافذ. طفّي حركات MSB Studio قبلها لحتى ما يتعارضوا",
+    "page": "https://extensions.gnome.org/extension/4679/burn-my-windows/",
+    "stars": 3130,
+    "uuid": "burn-my-windows@schneegans.github.com"
+   },
+   {
+    "title": "Blur my Shell",
+    "note": "زجاج مغبّش للبار والنظرة العامة",
+    "page": "https://extensions.gnome.org/extension/3193/blur-my-shell/",
+    "stars": 2480,
+    "uuid": "blur-my-shell@aunetx"
+   },
+   {
+    "title": "Tiling Shell",
+    "note": "ترتيب النوافذ بتقسيمات جاهزة متل Windows 11",
+    "page": "https://extensions.gnome.org/extension/7065/tiling-shell/",
+    "stars": 2160,
+    "uuid": "tilingshell@ferrarodomenico.com"
+   },
+   {
+    "title": "Desktop Cube",
+    "note": "مساحات العمل بتصير مكعب بيلف",
+    "page": "https://extensions.gnome.org/extension/4648/desktop-cube/",
+    "stars": 770,
+    "uuid": "desktop-cube@schneegans.github.com"
+   },
+   {
+    "title": "RunCat",
+    "note": "قطة بالبار بتركض أسرع كل ما تعب المعالج",
+    "page": "https://extensions.gnome.org/extension/2986/runcat/",
+    "stars": 560,
+    "uuid": "runcat@kolesnikov.se"
+   },
+   {
+    "title": "Just Perfection",
+    "note": "بتخفي أو بتغيّر أي قطعة من واجهة GNOME",
+    "page": "https://extensions.gnome.org/extension/3843/just-perfection/",
+    "uuid": "just-perfection-desktop@just-perfection"
+   },
+   {
+    "title": "Magic Lamp",
+    "note": "النافذة بتنشفط للـ Dock لما تصغّرها، متل ماك",
+    "page": "https://extensions.gnome.org/extension/3740/compiz-alike-magic-lamp-effect/",
+    "uuid": "compiz-alike-magic-lamp-effect@hermes83.github.com"
+   },
+   {
+    "title": "Wobbly Windows",
+    "note": "النوافذ بتهتز متل الجيلي وأنت عم تسحبها",
+    "page": "https://extensions.gnome.org/extension/3210/compiz-windows-effect/",
+    "uuid": "compiz-windows-effect@hermes83.github.com"
+   },
+   {
+    "title": "Coverflow Alt-Tab",
+    "note": "تبديل النوافذ بشكل ثلاثي الأبعاد",
+    "page": "https://extensions.gnome.org/extension/97/coverflow-alt-tab/",
+    "uuid": "CoverflowAltTab@palatis.blogspot.com"
+   },
+   {
+    "title": "Caffeine",
+    "note": "كبسة بتمنع الشاشة تنام",
+    "page": "https://extensions.gnome.org/extension/517/caffeine/",
+    "uuid": "caffeine@patapon.info"
+   }
+  ]
+ },
+ {
+  "name": "wallpapers",
+  "title": "خلفيات وخلفيات حية",
+  "icon": "preferences-desktop-wallpaper-symbolic",
+  "help": "نزّل الصور واسحبها على التطبيق. وفي بحث كامل بصفحة الخلفيات.",
+  "things": [
+   {
+    "title": "walls",
+    "note": "مجموعة ضخمة ومقسومة مواضيع",
+    "page": "https://github.com/dharmx/walls",
+    "stars": 9810
+   },
+   {
+    "title": "Aesthetic Wallpapers",
+    "note": "خلفيات مرتبة لسطح مكتب مطوّر",
+    "page": "https://github.com/D3Ext/aesthetic-wallpapers",
+    "stars": 3760
+   },
+   {
+    "title": "Catppuccin walls",
+    "note": "بتركب على ثيم Catppuccin",
+    "page": "https://github.com/orangci/walls-catppuccin-mocha",
+    "stars": 3040
+   },
+   {
+    "title": "Nordic Wallpapers",
+    "note": "بتركب على ثيم Nord",
+    "page": "https://github.com/linuxdotexe/nordic-wallpapers",
+    "stars": 1910
+   },
+   {
+    "title": "Hanabi",
+    "note": "فيديو متحرك كخلفية",
+    "page": "https://github.com/jeffshee/gnome-ext-hanabi",
+    "stars": 1660
+   },
+   {
+    "title": "Gruvbox Wallpapers",
+    "note": "بتركب على ثيم Gruvbox",
+    "page": "https://github.com/AngelJumbo/gruvbox-wallpapers",
+    "stars": 1330
+   },
+   {
+    "title": "Variety",
+    "note": "بيبدّل الخلفية لحاله كل فترة",
+    "page": "https://github.com/varietywalls/variety",
+    "apt": "variety"
+   }
+  ]
+ },
+ {
+  "name": "boot",
+  "title": "حركة الإقلاع",
+  "icon": "media-playback-start-symbolic",
+  "help": "هي الشاشة اللي بعد GRUB. تغييرها بيعدّل ملفات الإقلاع، فاقرا تعليمات المشروع قبل.",
+  "things": [
+   {
+    "title": "Plymouth themes",
+    "note": "أكتر من 80 حركة إقلاع جاهزة",
+    "page": "https://github.com/adi1090x/plymouth-themes",
+    "stars": 3050
+   }
+  ]
+ },
+ {
+  "name": "terminal",
+  "title": "أدوات التيرمنال",
+  "icon": "utilities-terminal-symbolic",
+  "help": "بعد التركيب اكتب اسم الأداة بالتيرمنال.",
+  "things": [
+   {
+    "title": "fastfetch",
+    "note": "معلومات جهازك مع شعار التوزيعة، نجمة كل لقطة شاشة",
+    "page": "https://github.com/fastfetch-cli/fastfetch",
+    "apt": "fastfetch"
+   },
+   {
+    "title": "btop",
+    "note": "مراقب المعالج والرام والشبكة برسوم حلوة",
+    "page": "https://github.com/aristocratos/btop",
+    "apt": "btop"
+   },
+   {
+    "title": "cava",
+    "note": "موجات بتتحرك مع الموسيقى",
+    "page": "https://github.com/karlstav/cava",
+    "apt": "cava"
+   },
+   {
+    "title": "eza",
+    "note": "بديل ls مع ألوان وأيقونات",
+    "page": "https://github.com/eza-community/eza",
+    "apt": "eza"
+   },
+   {
+    "title": "bat",
+    "note": "بديل cat مع تلوين الكود. على Ubuntu اسم الأمر batcat",
+    "page": "https://github.com/sharkdp/bat",
+    "apt": "bat"
+   },
+   {
+    "title": "fzf",
+    "note": "بحث سريع بالملفات وبتاريخ الأوامر",
+    "page": "https://github.com/junegunn/fzf",
+    "apt": "fzf"
+   },
+   {
+    "title": "zoxide",
+    "note": "cd ذكي بيتذكر مجلداتك",
+    "page": "https://github.com/ajeetdsouza/zoxide",
+    "apt": "zoxide"
+   },
+   {
+    "title": "tmux",
+    "note": "كذا تيرمنال بشاشة وحدة",
+    "page": "https://github.com/tmux/tmux",
+    "apt": "tmux"
+   },
+   {
+    "title": "cmatrix",
+    "note": "مطر Matrix جوا التيرمنال",
+    "page": "https://github.com/abishekvashok/cmatrix",
+    "apt": "cmatrix"
+   },
+   {
+    "title": "pipes",
+    "note": "مواسير ملونة، شاشة توقف قديمة",
+    "page": "https://github.com/pipeseroni/pipes.sh",
+    "apt": "pipes-sh"
+   },
+   {
+    "title": "hollywood",
+    "note": "شاشة هكر من الأفلام. كلها تمثيل",
+    "page": "https://github.com/dustinkirkland/hollywood",
+    "apt": "hollywood"
+   }
+  ]
+ },
+ {
+  "name": "more",
+  "title": "مصادر وأفكار",
+  "icon": "emblem-favorite-symbolic",
+  "help": "وين الناس بتعرض شكل أجهزتها.",
+  "things": [
+   {
+    "title": "r/unixporn",
+    "note": "أكبر مجتمع لعرض أشكال لينكس",
+    "page": "https://www.reddit.com/r/unixporn/"
+   },
+   {
+    "title": "GNOME Look",
+    "note": "أكبر موقع لثيمات وأيقونات ومؤشرات GNOME",
+    "page": "https://www.gnome-look.org/"
+   },
+   {
+    "title": "WhiteSur",
+    "note": "شكل ماك كامل لكل التطبيقات",
+    "page": "https://github.com/vinceliuice/WhiteSur-gtk-theme",
+    "stars": 9530
+   },
+   {
+    "title": "Awesome GNOME",
+    "note": "قائمة تطبيقات وإضافات وثيمات مختارة",
+    "page": "https://github.com/Kazhnuz/awesome-gnome",
+    "stars": 1650
+   },
+   {
+    "title": "Gogh",
+    "note": "مئات ألوان التيرمنال",
+    "page": "https://github.com/Gogh-Co/Gogh",
+    "stars": 10390
+   },
+   {
+    "title": "iTerm2 Color Schemes",
+    "note": "أكبر مجموعة ألوان تيرمنال. الملفات بتنسحب على التطبيق",
+    "page": "https://github.com/mbadolato/iTerm2-Color-Schemes",
+    "stars": 27360
+   },
+   {
+    "title": "GL Transitions",
+    "note": "حركات جاهزة. الصق رابط أي حركة بزر استورد",
+    "page": "https://gl-transitions.com/gallery"
+   },
+   {
+    "title": "Shadertoy",
+    "note": "مؤثرات للشاشة الكاملة. الصق الكود بزر استورد",
+    "page": "https://www.shadertoy.com/"
+   }
+  ]
+ }
+]

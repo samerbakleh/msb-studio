@@ -1,10 +1,11 @@
 """Everything that ships with the studio is complete and valid."""
 import json
 import subprocess
-import sys
 import unittest
+import unittest.mock
+from concurrent.futures import ThreadPoolExecutor
 
-from studio import apply, library, paths, prompts
+from studio import apply, art, library, packages, paths, previews, prompts
 from studio.desktop import DECK
 
 
@@ -44,16 +45,42 @@ class BuiltIn(unittest.TestCase):
                 self.assertTrue(library.get('themes', item.data['theme']))
 
     def test_effects_compile_and_draw(self):
-        for kind in ('animations', 'screens'):
-            for item in built_in(kind):
-                with self.subTest(item.name):
-                    out = paths.HOME / f'{item.name}.webp'
-                    result = subprocess.run([sys.executable, '-m', 'studio.render', kind, str(item.path), str(out), '#38B4C5'],
-                                            cwd=paths.APP, capture_output=True, text=True)
-                    self.assertTrue(result.stdout, result.stderr[-500:])
-                    self.assertTrue(json.loads(result.stdout.splitlines()[-1])['ok'], result.stdout)
+        effects = [item for kind in ('animations', 'screens') for item in built_in(kind)]
+        with ThreadPoolExecutor(4) as pool:
+            results = list(pool.map(lambda item: previews.render_shader(item.kind, item.path, paths.HOME / f'{item.name}.webp'), effects))
+        for item, result in zip(effects, results):
+            with self.subTest(item.name):
+                self.assertTrue(result['ok'], result)
 
     def test_a_prompt_never_runs_code(self):
         prompts.install('$(touch hacked) `touch hacked` {dir}')
         subprocess.run(['bash', '-c', 'PS1=$(<"$1"); : "${PS1@P}"', '-', str(paths.PROMPT_FILE)], cwd=paths.HOME, check=True)
         self.assertFalse((paths.HOME / 'hacked').exists())
+
+    def test_famous_themes_keep_their_own_terminal_colours(self):
+        item = library.get('palettes', 'deck-dracula')
+        self.assertEqual(item.data['Color1'].lower(), '#ff5555')
+        with unittest.mock.patch.object(apply, 'ptyxis_profile', return_value='/org/gnome/Ptyxis/Profiles/test/'):
+            apply.palette(item)
+        self.assertIn('Name=Dracula', (paths.PALETTES / 'deck-dracula.palette').read_text())
+
+    def test_every_drawing_works_in_every_theme(self):
+        for theme in built_in('themes'):
+            for item in library.drawings(theme):
+                with self.subTest(item.name):
+                    self.assertEqual(art.wallpaper(item.data['theme'], item.data['style'], item.name, (96, 54)).size, (96, 54))
+
+    def test_a_drawing_becomes_a_wallpaper(self):
+        item = library.drawings(library.get('themes', 'nord'))[0]
+        apply.wallpaper(item)
+        self.assertEqual(apply.in_use('wallpapers'), item.name)
+        self.assertTrue(library.get('wallpapers', item.name))
+
+    def test_discover_list(self):
+        for section in json.loads((paths.BUILTIN / 'discover.json').read_text()):
+            for thing in section['things']:
+                with self.subTest(thing['title']):
+                    self.assertTrue(thing['page'].startswith('https://') and thing['note'])
+                    if 'apt' in thing:
+                        self.assertEqual(packages.install_command(thing['apt'])[-1], thing['apt'])
+        self.assertRaises(ValueError, packages.install_command, '-o evil')

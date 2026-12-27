@@ -1,0 +1,4 @@
+{
+  "title": "Oh My Zsh",
+  "template": "<green>➜</>  <accent><bold>{folder}</><blue>{git}</><red>{error}</> "
+}

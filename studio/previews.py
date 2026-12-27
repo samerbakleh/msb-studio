@@ -2,14 +2,16 @@
 import hashlib
 import html
 import json
+import os
 import struct
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image
 
-from . import grub, library, paths
+from . import art, grub, library, paths, web
 from .art import MONO, STYLES, svg_to_image
 from .buttons import clean as clean_buttons
 from .colours import mix
@@ -34,11 +36,23 @@ def picture_for(item, accent='#38B4C5'):
     return out
 
 
+def _desktop_card():
+    """Laptops can have two graphics cards. Speed has to be measured on the one that draws the desktop."""
+    mesa = Path('/usr/share/glvnd/egl_vendor.d/50_mesa.json')
+    for card in Path('/sys/class/drm').glob('card*/device'):
+        try:
+            if (card / 'boot_vga').read_text().strip() == '1' and (card / 'vendor').read_text().strip() != '0x10de' and mesa.exists():
+                return {'__EGL_VENDOR_LIBRARY_FILENAMES': str(mesa)}
+        except OSError:
+            pass
+    return {}
+
+
 def render_shader(kind, source, out, accent='#38B4C5'):
     """Runs the renderer in its own process, with a time limit."""
     try:
         result = subprocess.run([sys.executable, '-m', 'studio.render', kind, str(source), str(out), accent],
-                                cwd=paths.APP, capture_output=True, text=True, timeout=40)
+                                cwd=paths.APP, env={**os.environ, **_desktop_card()}, capture_output=True, text=True, timeout=40)
         return json.loads(result.stdout.strip().splitlines()[-1])
     except subprocess.TimeoutExpired:
         return {'ok': False, 'error': 'الكود أخد وقت طويل كتير.'}
@@ -63,7 +77,15 @@ def _cover(path, width=W, height=H):
 
 
 def _wallpaper(item, out, _accent):
-    _cover(item.path).save(out)
+    if 'style' in item.data:
+        art.wallpaper(item.data['theme'], item.data['style'], item.name, (445, 250)).crop((22, 0, 422, 250)).save(out)
+    elif 'web' in item.data:
+        with tempfile.NamedTemporaryFile() as small:
+            small.write(web.fetch(item.data['small'], 3_000_000))
+            small.flush()
+            _cover(small.name).save(out)
+    else:
+        _cover(item.path).save(out)
 
 
 def _desktop(theme, picture=None):

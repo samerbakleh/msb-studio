@@ -11,7 +11,7 @@ from .widgets import Card, accent_in_use, in_background, load_still
 PAGES = {
     'looks': ('إطلالات كاملة', 'starred-symbolic', 'كبسة وحدة بتغيّر كل شي سوا: الثيم والحركات والتيرمنال. وفيك تحفظ شكلك الحالي.'),
     'themes': ('الثيمات', 'preferences-desktop-appearance-symbolic', 'ألوان البار والقوائم والأيقونات والتيرمنال والخلفية.'),
-    'wallpapers': ('الخلفيات', 'preferences-desktop-wallpaper-symbolic', 'اسحب أي صورة لهون لتنضاف.'),
+    'wallpapers': ('الخلفيات', 'preferences-desktop-wallpaper-symbolic', 'خلفياتك، ورسومات بألوان أي ثيم، وبحث بالنت.'),
     'animations': ('حركات النوافذ', 'media-playback-start-symbolic', 'مرّر الماوس لتشوف الحركة، واكبس لتختارها.'),
     'screens': ('شاشات هكرات', 'video-display-symbolic', 'بتغطي كل الشاشة مع Super+F10، وأي زر بيسكّرها.'),
     'grub': ('شاشة الإقلاع GRUB', 'computer-symbolic', 'الصور من GRUB حقيقي شغال بجهاز وهمي. اكبس لتركّب.'),
@@ -23,6 +23,8 @@ PAGES = {
     'fonts': ('الخطوط', 'preferences-desktop-font-symbolic', 'خطوط الكود بالأول. اسحب ملف ttf أو otf ليصير عندك.'),
 }
 TARGETS = {'animations': (('open', 'لما يفتح التطبيق'), ('close', 'لما يتسكر')), 'fonts': (('terminal', 'للتيرمنال'), ('system', 'لكل النظام'))}
+
+SHOPS = ('icons', 'cursors', 'fonts', 'grub')      # the discover page has a part for these
 
 
 class Gallery(Gtk.Box):
@@ -67,6 +69,8 @@ class Gallery(Gtk.Box):
             yield tool('+ اعمل واحد', lambda: EDITORS[self.kind](self.window, 'جديد').present(self.window), True)
         if self.kind == 'looks':
             yield tool('+ احفظ شكلي الحالي', self._save_look, True)
+        if self.kind in SHOPS:
+            yield tool('اكتشف المشهور', lambda: self.window.discover(self.kind))
         if self.kind == 'wallpapers':
             yield tool('لوّن النظام منها', lambda: self.window.run(apply.colours_from_wallpaper, 'أخدت الألوان من الخلفية'), True)
         if self.kind == 'animations':
@@ -85,10 +89,13 @@ class Gallery(Gtk.Box):
         self.loaded = True
         self.reload()
 
+    def items(self):
+        return library.items(self.kind)
+
     def reload(self):
         self.flow.remove_all()
         accent = accent_in_use()
-        self.cards = [Card(item, self._menu(item)) for item in library.items(self.kind)]
+        self.cards = [Card(item, self._menu(item)) for item in self.items()]
         for card in self.cards:
             self.flow.append(card)
             card.load(accent)

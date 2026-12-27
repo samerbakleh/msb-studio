@@ -1,0 +1,13 @@
+{
+  "title": "Tokyo Night",
+  "theme": "tokyo-night",
+  "layout": "terminal",
+  "command": "tail -f /dev/city",
+  "lines": [
+    "[ ok ] neon is on",
+    "[ ok ] last train left",
+    "[ ok ] ramen is hot",
+    "[wait] where to?"
+  ],
+  "wallpaper": ""
+}

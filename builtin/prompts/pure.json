@@ -1,0 +1,4 @@
+{
+  "title": "Pure",
+  "template": "<blue>{dir}</><dim>{git}</><red>{error}</>\n<purple>❯</> "
+}

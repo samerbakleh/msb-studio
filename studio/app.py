@@ -12,6 +12,7 @@ from . import importers, paths  # noqa: E402
 from .editors import AskText, CodeDialog  # noqa: E402
 from .gallery import PAGES, Gallery  # noqa: E402
 from .settings_pages import EXTRA_PAGES  # noqa: E402
+from .wallpaper_page import WallpaperGallery  # noqa: E402
 from .widgets import accent_in_use, in_background  # noqa: E402
 
 CSS = '''
@@ -48,6 +49,7 @@ class StudioWindow(Adw.ApplicationWindow):
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=140)
         self.search = Gtk.SearchEntry(placeholder_text='دوّر هون', width_request=200)
         self.search.connect('search-changed', self._search)
+        self.search.connect('activate', self._search_web)
         self.heading = Gtk.Label(css_classes=['title-3'], ellipsize=Pango.EllipsizeMode.END)
         header = Adw.HeaderBar(title_widget=self.heading)
         header.pack_start(self._import_button())
@@ -92,7 +94,8 @@ class StudioWindow(Adw.ApplicationWindow):
 
     def open(self, name):
         if name not in self.pages:
-            self.pages[name] = Gallery(self, name) if name in PAGES else EXTRA_PAGES[name][2](self)
+            gallery = WallpaperGallery if name == 'wallpapers' else Gallery
+            self.pages[name] = gallery(self, name) if name in PAGES else EXTRA_PAGES[name][2](self)
             self.stack.add_named(self.pages[name], name)
         self.stack.set_visible_child_name(name)
         self.heading.set_label({**PAGES, **EXTRA_PAGES}[name][0])
@@ -106,6 +109,20 @@ class StudioWindow(Adw.ApplicationWindow):
         page = self.stack.get_visible_child()
         if isinstance(page, Gallery):
             page.flow.invalidate_filter()
+
+    def _search_web(self, entry):
+        page = self.stack.get_visible_child()
+        if isinstance(page, WallpaperGallery):
+            page.search_web(entry.get_text())
+
+    def discover(self, section):
+        self.select('discover')
+        self.pages['discover'].show_section(section)
+
+    def refresh(self, name):
+        """Something new was installed for this page."""
+        if isinstance(self.pages.get(name), Gallery):
+            self.pages[name].reload()
 
     # ---- doing things ----
 

@@ -1,0 +1,27 @@
+{
+  "title": "Solarized Dark",
+  "accent": "#2aa198",
+  "second": "#b58900",
+  "surface": "#002b36",
+  "text": "#eee8d5",
+  "wallpaper": "msb-solarized.png",
+  "drawing": "hexgrid",
+  "palette": [
+    "#073642",
+    "#dc322f",
+    "#859900",
+    "#b58900",
+    "#268bd2",
+    "#d33682",
+    "#2aa198",
+    "#eee8d5",
+    "#586e75",
+    "#cb4b16",
+    "#859900",
+    "#b58900",
+    "#839496",
+    "#6c71c4",
+    "#93a1a1",
+    "#fdf6e3"
+  ]
+}

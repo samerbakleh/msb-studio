@@ -1,0 +1,11 @@
+{
+  "title": "شفق",
+  "message": "",
+  "theme": "aurora",
+  "prompts": "starship",
+  "buttons": "lights",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'aura'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'genie'"
+  }
+}

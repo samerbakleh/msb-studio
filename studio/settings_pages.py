@@ -3,6 +3,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 from . import paths
 from .device_page import DevicePage
+from .discover_page import DiscoverPage
 from .editors import AskText, words
 from .widgets import button_row, choice_row, deck_settings, group, number_row, settings_for, switch_row
 
@@ -230,6 +231,7 @@ def _custom_rows(window, box):
 
 
 EXTRA_PAGES = {
+    'discover': ('اكتشف', 'system-search-symbolic', DiscoverPage),
     'device': ('الجهاز والحرارة', 'power-profile-performance-symbolic', DevicePage),
     'bar': ('البار والتنبيهات', 'utilities-system-monitor-symbolic', bar_page),
     'desktop': ('سطح المكتب', 'user-desktop-symbolic', desktop_page),

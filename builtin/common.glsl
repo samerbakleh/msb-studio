@@ -6,10 +6,11 @@ uniform float uSeed;
 uniform vec2 uSize;
 uniform vec3 uAccent;
 
+// Small factors on purpose: large ones lose precision and make noise() break into blocks on some cards.
 float hash(vec2 p) {
-    p = fract(p * vec2(123.34, 456.21) + uSeed);
-    p += dot(p, p + 45.32);
-    return fract(p.x * p.y);
+    vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973) + uSeed);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
 }
 
 float noise(vec2 p) {

@@ -1,0 +1,12 @@
+{
+  "title": "Dracula",
+  "theme": "dracula",
+  "layout": "side",
+  "command": "sudo rise --from=coffin",
+  "lines": [
+    "[ ok ] sunlight blocked",
+    "[ ok ] cape ironed",
+    "[wait] pick a victim"
+  ],
+  "wallpaper": ""
+}

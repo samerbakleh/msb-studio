@@ -1,0 +1,11 @@
+{
+  "title": "Catppuccin",
+  "theme": "catppuccin",
+  "layout": "center",
+  "command": "./wake-up --gently",
+  "lines": [
+    "take your time",
+    "there is coffee"
+  ],
+  "wallpaper": ""
+}

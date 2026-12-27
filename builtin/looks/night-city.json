@@ -1,0 +1,11 @@
+{
+  "title": "Night City",
+  "message": "",
+  "theme": "night-city",
+  "prompts": "hacker",
+  "buttons": "boxes",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'shatter'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'glitch'"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "title": "Parrot",
+  "template": "<red>┌─[<green>{user}<yellow>@<accent>{host}<red>]─[<green>{dir}<red>]</><yellow>{git}</><red>{error}</>\n<red>└──╼ <yellow>{symbol}</> "
+}

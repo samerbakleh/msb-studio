@@ -111,8 +111,24 @@ def colours_from_wallpaper():
     return theme(item, with_wallpaper=False)
 
 
+def _wallpaper_file(item):
+    """Drawings are made, and pictures from the web are downloaded, when they are chosen for the first time."""
+    if 'style' in item.data:
+        from . import art
+        path = paths.WALLPAPERS / item.name
+        if not path.exists():
+            paths.WALLPAPERS.mkdir(parents=True, exist_ok=True)
+            art.wallpaper(item.data['theme'], item.data['style'], item.name).save(path)
+        return path
+    if 'web' in item.data:
+        from . import importers
+        path = paths.WALLPAPERS / item.name
+        return path if path.exists() else importers.from_link(item.data['web'])[0].path
+    return item.path
+
+
 def wallpaper(item):
-    undo = Undo(write(wallpaper_values(item.path)))
+    undo = Undo(write(wallpaper_values(_wallpaper_file(item))))
     if read(DECK + 'auto-colour') == 'true':
         undo.add(colours_from_wallpaper())
     return undo
@@ -130,6 +146,10 @@ def palette(item):
     values = _palette_values(item.name)
     if not values:
         raise RuntimeError('افتح التيرمنال (Ptyxis) مرة وحدة، وبعدها جرّب من جديد.')
+    file = paths.PALETTES / f'{item.name}.palette'
+    if not file.exists():
+        paths.PALETTES.mkdir(parents=True, exist_ok=True)
+        file.write_text(palette_text(item.title, item.data))
     return Undo(write(values))
 
 

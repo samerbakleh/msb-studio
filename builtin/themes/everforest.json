@@ -1,0 +1,27 @@
+{
+  "title": "Everforest",
+  "accent": "#a7c080",
+  "second": "#dbbc7f",
+  "surface": "#2d353b",
+  "text": "#d3c6aa",
+  "wallpaper": "msb-everforest.png",
+  "drawing": "mountains",
+  "palette": [
+    "#475258",
+    "#e67e80",
+    "#a7c080",
+    "#dbbc7f",
+    "#7fbbb3",
+    "#d699b6",
+    "#83c092",
+    "#d3c6aa",
+    "#859289",
+    "#e67e80",
+    "#a7c080",
+    "#dbbc7f",
+    "#7fbbb3",
+    "#d699b6",
+    "#83c092",
+    "#d3c6aa"
+  ]
+}

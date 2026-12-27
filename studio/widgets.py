@@ -65,7 +65,9 @@ class Card(Gtk.FlowBoxChild):
     def __init__(self, item, menu=None):
         super().__init__(css_classes=['studio-card'], halign=Gtk.Align.CENTER, valign=Gtk.Align.START)
         self.item, self._frames, self._player, self._path = item, None, 0, None
-        self.picture = Gtk.Picture(content_fit=Gtk.ContentFit.COVER, width_request=CARD_WIDTH, height_request=CARD_HEIGHT,
+        # A boot screen is shown whole, because its text starts right at the edge.
+        fit = Gtk.ContentFit.FILL if item.kind == 'grub' else Gtk.ContentFit.COVER
+        self.picture = Gtk.Picture(content_fit=fit, width_request=CARD_WIDTH, height_request=CARD_HEIGHT,
                                    css_classes=['studio-picture'], can_shrink=True, overflow=Gtk.Overflow.HIDDEN)
         self.spinner = Adw.Spinner(halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, width_request=28, height_request=28)
         self.badge = Gtk.Label(label='✓ شغّال', css_classes=['studio-badge'], halign=Gtk.Align.START, valign=Gtk.Align.START, visible=False)

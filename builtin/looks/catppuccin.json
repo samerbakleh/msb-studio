@@ -1,0 +1,11 @@
+{
+  "title": "باستيل هادي",
+  "message": "",
+  "theme": "catppuccin",
+  "prompts": "pure",
+  "buttons": "lights",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'zoom'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'zoom'"
+  }
+}

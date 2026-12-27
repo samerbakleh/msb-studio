@@ -1,0 +1,12 @@
+{
+  "title": "NIGHT CITY",
+  "theme": "night-city",
+  "layout": "terminal",
+  "command": "jack-in --no-warranty",
+  "lines": [
+    "[ ok ] chrome polished",
+    "[ ok ] netwatch asleep",
+    "[wait] choose your ride"
+  ],
+  "wallpaper": ""
+}

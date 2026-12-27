@@ -91,7 +91,11 @@ def theme_from_picture(path, title):
 # ---- terminal palettes: {'Background', 'Foreground', 'Cursor', 'Color0'..'Color15'} ----
 
 def palette_from_theme(theme):
+    """Famous themes bring their own 16 colours. The others get matching ones."""
     surface, text = theme['surface'], theme['text']
+    own = theme.get('palette')
+    if isinstance(own, list) and len(own) == 16 and all(map(is_colour, own)):
+        return {'Background': surface, 'Foreground': text, 'Cursor': theme['accent'], **{f'Color{i}': colour for i, colour in enumerate(own)}}
     normal = [mix(surface, text, 0.12), '#F2777A', '#6FCF97', '#F2C879', '#5FA8E8', '#C39BE0', theme['accent'], mix(surface, text, 0.85)]
     bright = [mix(surface, text, 0.45)] + [mix(colour, '#FFFFFF', 0.3) for colour in normal[1:7]] + [text]
     return {'Background': surface, 'Foreground': text, 'Cursor': theme['accent'],

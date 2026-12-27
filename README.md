@@ -16,11 +16,13 @@ Themes, window animations, boot screens, terminal prompts, live stats, and a hea
 | | |
 | --- | --- |
 | **Looks** | One click changes everything together: theme, wallpaper, effects, prompt. Save your own. |
-| **Themes** | 12 built in. Make one from a single colour or from your wallpaper. Colours the bar, menus, apps, icons and the terminal. |
-| **Window animations** | 13 shader effects for opening and closing windows. Hover a card to watch it. |
+| **Themes** | 26 built in, with Catppuccin, Dracula, Nord, Gruvbox, Tokyo Night, Rosé Pine and other favourites in their own terminal colours. Make one from a single colour or from your wallpaper. Colours the bar, menus, apps, icons and the terminal. |
+| **Wallpapers** | Your own pictures, 14 kinds of drawings in the colours of any theme at 4K, and a search on wallhaven.cc. |
+| **Window animations** | 25 shader effects for opening and closing windows. Hover a card to watch it. |
 | **Full screen effects** | Matrix rain, tunnel, radar and more, on a shortcut. |
-| **Boot screens** | 8 GRUB designs, photographed in a small virtual machine before you install one. |
-| **Terminal** | Colours and 8 prompts with git status, or write your own. |
+| **Boot screens** | 13 GRUB designs, photographed in a small virtual machine before you install one. |
+| **Terminal** | Colours and 14 prompts with git status, or write your own. |
+| **Discover** | The icons, cursors, fonts, extensions, boot themes and terminal tools that people use most, with a button to install or open each one. |
 | **Top bar** | Network speed, CPU, memory, data used today, and alerts for heat, memory and battery. |
 | **Device page** | Live heat, speed, fan and battery. Power mode, processor speed limit, charge limit. |
 | **Import** | Drop a file or paste a link: GL Transitions, Shadertoy code, GRUB themes, iTerm2 and Windows Terminal colours, icons, cursors, fonts. |
@@ -29,6 +31,7 @@ Every change has an undo button, and uninstalling puts your old desktop back.
 
 | | |
 | --- | --- |
+| ![Wallpapers](docs/wallpapers.png) | ![Discover](docs/discover.png) |
 | ![Animations](docs/animations.png) | ![Boot screens](docs/grub.png) |
 | ![Device](docs/device.png) | ![Rain](docs/rain.png) |
 
@@ -97,14 +100,19 @@ deck save my-look        # keep the desktop as it is now
 
 ### What asks for your password
 
-Only two things, and only when you press their button. Both can be undone from the same page.
+Only three things, and only when you press their button. The first two can be undone from the same page.
 
 | | What it changes |
 | --- | --- |
 | Installing a boot screen | `/etc/default/grub`, `/boot/grub/grub.cfg` and one folder in `/usr/share/grub/themes`. The new menu is checked before it replaces the old one. |
 | Processor and battery limits | The values in `/sys`, and a small startup service that sets them again after a restart. |
+| Installing something from Discover | One package from your system's own software sources, with `apt`. The button shows its download size. |
 
 The speed limit needs an Intel processor with `intel_pstate`. The fan controls need an MSI laptop with the `msi_ec` driver. The page hides limits that your laptop does not have.
+
+### What goes to the internet
+
+Nothing by itself, except one ping to `1.1.1.1` that the bar uses to show the delay. The wallpaper search sends your search words to wallhaven.cc when you open **من النت** on the wallpaper page. It only asks for pictures marked safe for everybody. The pictures belong to their owners: each card's menu opens its page. Links you import, and the install buttons on the discover page, download what you chose.
 
 ## Update
 

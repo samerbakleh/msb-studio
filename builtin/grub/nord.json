@@ -1,0 +1,11 @@
+{
+  "title": "Nord",
+  "theme": "nord",
+  "layout": "side",
+  "command": "cat /etc/silence",
+  "lines": [
+    "nothing to report",
+    "the snow is deep"
+  ],
+  "wallpaper": ""
+}

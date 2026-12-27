@@ -1,0 +1,4 @@
+{
+  "title": "Powerline",
+  "template": "<blue></><bold>{folder}</><blue></><green>{git}</> <red>{error}</><blue></> "
+}

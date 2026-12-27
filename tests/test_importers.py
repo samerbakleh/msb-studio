@@ -108,7 +108,7 @@ class Importers(unittest.TestCase):
     def test_links(self):
         direct = importers._direct_link
         self.assertEqual(direct('https://github.com/a/b/blob/main/x.glsl'), 'https://raw.githubusercontent.com/a/b/main/x.glsl')
-        self.assertEqual(direct('https://github.com/a/b'), 'https://codeload.github.com/a/b/zip/HEAD')
+        self.assertEqual(direct('https://github.com/a/b'), 'https://codeload.github.com/a/b/tar.gz/HEAD')
         for link in ('http://x.y/z.zip', 'file:///etc/passwd', 'hello'):
             with self.subTest(link):
                 self.assertRefused(importers.from_link, link)

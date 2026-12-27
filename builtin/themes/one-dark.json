@@ -1,0 +1,27 @@
+{
+  "title": "One Dark",
+  "accent": "#61afef",
+  "second": "#98c379",
+  "surface": "#282c34",
+  "text": "#abb2bf",
+  "wallpaper": "msb-one-dark.png",
+  "drawing": "lowpoly",
+  "palette": [
+    "#3f4451",
+    "#e06c75",
+    "#98c379",
+    "#e5c07b",
+    "#61afef",
+    "#c678dd",
+    "#56b6c2",
+    "#d7dae0",
+    "#5c6370",
+    "#e06c75",
+    "#98c379",
+    "#e5c07b",
+    "#61afef",
+    "#c678dd",
+    "#56b6c2",
+    "#ffffff"
+  ]
+}

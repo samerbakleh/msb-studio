@@ -14,7 +14,7 @@ from PIL import Image
 
 from . import apply, archive, grub, library, paths, previews, shaders
 from .buttons import clean as clean_buttons
-from .colours import palette_text, read_palette
+from .colours import is_colour, palette_text, read_palette
 
 MAX_DOWNLOAD = 400_000_000
 FONTS = {'.ttf', '.otf'}
@@ -62,7 +62,7 @@ def _direct_link(link):
     """People copy the address of the page. For these sites the file behind it is known."""
     rules = (
         (r'https://github\.com/([^/]+/[^/]+)/blob/(.+)', r'https://raw.githubusercontent.com/\1/\2'),
-        (r'https://github\.com/([^/]+/[^/#?]+?)(?:\.git)?/?', r'https://codeload.github.com/\1/zip/HEAD'),
+        (r'https://github\.com/([^/]+/[^/#?]+?)(?:\.git)?/?', r'https://codeload.github.com/\1/tar.gz/HEAD'),
         (r'https://gl-transitions\.com/editor/(\w+).*', r'https://raw.githubusercontent.com/gl-transitions/gl-transitions/master/transitions/\1.glsl'),
     )
     for pattern, target in rules:
@@ -99,14 +99,23 @@ def _from_folder(folder, name):
     if added:
         return added
 
+    skipped = []
     for index in _find(folder, 'index.theme'):
-        added += _icon_theme(index.parent, name)
-    if added:
+        try:
+            added += _icon_theme(index.parent, name)
+        except ImportProblem as problem:    # one of several is already here
+            skipped.append(problem)
+    if added or skipped:
+        if not added:
+            raise skipped[0]
         return added
 
-    skipped = []
+    fonts = [p for p in sorted(folder.rglob('*')) if p.suffix.lower() in FONTS and p.is_file() and not p.is_symlink()]
+    if fonts:
+        return _font_files(fonts)
+
     for path in sorted(folder.rglob('*')):
-        if path.is_file() and not path.is_symlink() and path.suffix.lower() in SHADERS | FONTS | library.IMAGES | {'.palette', '.itermcolors', '.json'}:
+        if path.is_file() and not path.is_symlink() and path.suffix.lower() in SHADERS | library.IMAGES | {'.palette', '.itermcolors', '.json'}:
             try:
                 item = _from_file(path)
             except KNOWN_PROBLEMS as problem:
@@ -182,6 +191,21 @@ def _font(path):
     return library.get('fonts', family) or library.Item('fonts', family, family, paths.FONTS / path.name, False)
 
 
+def _font_files(files):
+    """A family has many files. The system reads them all once, at the end."""
+    paths.FONTS.mkdir(parents=True, exist_ok=True)
+    families = {}
+    for path in files:
+        family = subprocess.run(['fc-scan', '-f', '%{family[0]}', str(path)], capture_output=True, text=True).stdout.strip()
+        if family:
+            shutil.copyfile(path, paths.FONTS / path.name)
+            families.setdefault(family.split('%')[0], paths.FONTS / path.name)
+    if not families:
+        raise ImportProblem('ما لقيت جواته خطوط سليمة.')
+    subprocess.run(['fc-cache', str(paths.FONTS)], check=False)
+    return [library.get('fonts', family) or library.Item('fonts', family, family, path, False) for family, path in families.items()]
+
+
 def add_palette(title, colours):
     paths.PALETTES.mkdir(parents=True, exist_ok=True)
     name = f"my-{library.free_name('palettes', title)}"
@@ -201,6 +225,8 @@ def _description(path):
     if apply.valid_theme(data):
         keep = {key: data[key] for key in ('accent', 'second', 'surface', 'text')}
         extra = {key: data[key] for key in ('wallpaper', 'drawing') if re.fullmatch(r'[\w. -]+', str(data.get(key, '')))}
+        if isinstance(data.get('palette'), list) and len(data['palette']) == 16 and all(map(is_colour, data['palette'])):
+            extra['palette'] = data['palette']
         return library.save_json('themes', library.free_name('themes', title), {'title': title, **keep, **extra})
     if isinstance(data.get('template'), str):
         return library.save_json('prompts', library.free_name('prompts', title), {'title': title, 'template': data['template'][:500]})

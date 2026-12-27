@@ -1,0 +1,27 @@
+{
+  "title": "Catppuccin Mocha",
+  "accent": "#cba6f7",
+  "second": "#94e2d5",
+  "surface": "#1e1e2e",
+  "text": "#cdd6f4",
+  "wallpaper": "msb-catppuccin.png",
+  "drawing": "waves",
+  "palette": [
+    "#45475a",
+    "#f38ba8",
+    "#a6e3a1",
+    "#f9e2af",
+    "#89b4fa",
+    "#f5c2e7",
+    "#94e2d5",
+    "#bac2de",
+    "#585b70",
+    "#f38ba8",
+    "#a6e3a1",
+    "#f9e2af",
+    "#89b4fa",
+    "#f5c2e7",
+    "#94e2d5",
+    "#a6adc8"
+  ]
+}

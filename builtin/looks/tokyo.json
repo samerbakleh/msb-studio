@@ -1,0 +1,11 @@
+{
+  "title": "ليل طوكيو",
+  "message": "",
+  "theme": "tokyo-night",
+  "prompts": "powerline",
+  "buttons": "circles",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'beam'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'beam'"
+  }
+}

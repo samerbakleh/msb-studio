@@ -1,0 +1,11 @@
+{
+  "title": "ثلج",
+  "message": "",
+  "theme": "nord",
+  "prompts": "minimal",
+  "buttons": "dots",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'fold'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'fold'"
+  }
+}

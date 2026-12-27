@@ -1,0 +1,11 @@
+{
+  "title": "مصاص كود",
+  "message": "",
+  "theme": "dracula",
+  "prompts": "starship",
+  "buttons": "rings",
+  "settings": {
+    "/org/gnome/shell/extensions/msb-studio/open-effect": "'dust'",
+    "/org/gnome/shell/extensions/msb-studio/close-effect": "'dust'"
+  }
+}

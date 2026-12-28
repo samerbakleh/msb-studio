@@ -37,7 +37,7 @@ class BuiltIn(unittest.TestCase):
                 self.assertEqual(set(apply.clean_look_settings(settings)), set(settings))
                 for moment in ('open', 'close'):
                     effect = settings.get(f'{DECK}{moment}-effect', "'none'").strip("'")
-                    self.assertTrue(effect in ('none', 'random') or library.get('animations', effect), effect)
+                    self.assertTrue(effect in ('none', 'random') or library.get('animations', effect) or library.get('minimize', effect), effect)
 
     def test_grub_screens_use_real_themes(self):
         for item in built_in('grub'):
@@ -45,7 +45,7 @@ class BuiltIn(unittest.TestCase):
                 self.assertTrue(library.get('themes', item.data['theme']))
 
     def test_effects_compile_and_draw(self):
-        effects = [item for kind in ('animations', 'screens') for item in built_in(kind)]
+        effects = [item for kind in ('animations', 'minimize', 'screens') for item in built_in(kind)]
         with ThreadPoolExecutor(4) as pool:
             results = list(pool.map(lambda item: previews.render_shader(item.kind, item.path, paths.HOME / f'{item.name}.webp'), effects))
         for item, result in zip(effects, results):
@@ -84,3 +84,17 @@ class BuiltIn(unittest.TestCase):
                     if 'apt' in thing:
                         self.assertEqual(packages.install_command(thing['apt'])[-1], thing['apt'])
         self.assertRaises(ValueError, packages.install_command, '-o evil')
+
+    def test_motion_packs(self):
+        for item in built_in('motions'):
+            with self.subTest(item.name):
+                self.assertEqual(len(apply._motion_values(item)), len(item.data['settings']))
+                for key in ('open-effect', 'close-effect', 'minimize-effect'):
+                    name = item.data['settings'][key]
+                    self.assertTrue(library.get('minimize', name) or key != 'minimize-effect' and library.get('animations', name), name)
+                undo = apply.motion(item)
+                self.assertEqual(apply.in_use('motions'), item.name)
+                undo.run()
+
+    def test_effect_names_are_not_used_twice(self):
+        self.assertFalse({item.name for item in library.items('animations')} & {item.name for item in library.items('minimize')})

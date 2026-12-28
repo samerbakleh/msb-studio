@@ -1,0 +1,15 @@
+{
+  "title": "مجرّة",
+  "note": "ثقب أسود ودوامة ونوافذ جيلي",
+  "order": 8,
+  "settings": {
+    "open-effect": "vortex",
+    "close-effect": "portal",
+    "minimize-effect": "black-hole",
+    "effect-duration": 520,
+    "minimize-duration": 650,
+    "motion": "bouncy",
+    "wobbly": true,
+    "dock-bounce": true
+  }
+}

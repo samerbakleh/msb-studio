@@ -1,9 +1,11 @@
 // Runs inside a hidden GNOME Shell, started by test_desktop.py. Restarts effects before they end, which once crashed the shell.
+import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const UUID = 'msb-studio@local';
 const EFFECTS = GLib.getenv('EFFECTS').split(' ');
+const FLIGHTS = GLib.getenv('FLIGHTS').split(' ');
 const later = ms => new Promise(resolve => GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
     resolve();
     return GLib.SOURCE_REMOVE;
@@ -43,9 +45,44 @@ async function run() {
             Main.extensionManager.enableExtension(UUID);
         }
     }
-    await later(1000);
+    // Everything else that moves, always interrupted too early.
+    const window = global.display.focus_window;
+    studio._settings.set_boolean('wobbly', true);
+    studio._settings.set_boolean('dock-bounce', true);
+    let flown = 0;
+    const fly = animator._fly;
+    animator._fly = function (...options) {
+        flown++;
+        return fly.apply(this, options);
+    };
+    for (const [i, name] of FLIGHTS.entries()) {
+        studio._settings.set_string('minimize-effect', name);
+        studio._settings.set_string('motion', ['mac', 'bouncy', 'quick', 'system'][i % 4]);
+        window.minimize();
+        await later([60, 200, 700][i % 3]);
+        window.unminimize();
+        await later([80, 260][i % 2]);
+        [() => window.maximize(), () => window.unmaximize()][i % 2]();
+        await later(90);
+        studio._wobbly._start(window);
+        await later(60);
+        window.activate(global.get_current_time());
+        studio._actions['preview-minimize']();
+        await later(50);
+    }
+    window.unmaximize();
+    await later(2500);
+    const actor = window.get_compositor_private();
+    const [frame, place] = [window.get_buffer_rect(), [actor.x, actor.y]];
+    if (flown < FLIGHTS.length * 2 || actor.opacity !== 255 || actor.scale_x !== 1 || place[0] !== frame.x || place[1] !== frame.y ||
+        studio._animator._flights.size || studio._wobbly._jelly && !studio._wobbly._jelly.held)
+        throw new Error(`the window was not left as it was: ${[flown, actor.opacity, actor.scale_x, place, frame.x, frame.y]}`);
+    Main.extensionManager.disableExtension(UUID);
+    if (Clutter.Actor.prototype.ease.name === 'wrapped')
+        throw new Error('the motion of the shell was not given back');
+    await later(300);
     const left = global.get_window_actors().filter(actor => actor.get_effect('msb-studio')).length;
-    console.log(`RESULT played=${played} left=${left}`);
+    console.log(`RESULT effects=${EFFECTS.length} left=${left} fine=${played >= EFFECTS.length}`);
 }
 
 export default class {

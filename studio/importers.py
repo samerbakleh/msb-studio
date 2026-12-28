@@ -265,7 +265,8 @@ def export_look(item, target):
     parts = [library.get('themes', data.get('theme', '')), library.get('prompts', data.get('prompts', '')), library.get('buttons', data.get('buttons', ''))]
     settings = data.get('settings', {})
     for key in ('open-effect', 'close-effect'):
-        parts.append(library.get('animations', settings.get(apply.DECK + key, '').strip("'")))
+        name = settings.get(apply.DECK + key, '').strip("'")
+        parts.append(library.get('animations', name) or library.get('minimize', name))
     parts.append(library.get('screens', settings.get(apply.DECK + 'screen-effect', '').strip("'")))
     picture = library.get('wallpapers', data.get('wallpaper', ''))
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as pack:
@@ -295,7 +296,8 @@ def _look(folder):
         value = str(data.get(key, ''))
         clean[key] = renamed.get((kind, value), value)
     settings = apply.clean_look_settings(data.get('settings') if isinstance(data.get('settings'), dict) else {})
-    for key, kind in (('open-effect', 'animations'), ('close-effect', 'animations'), ('screen-effect', 'screens')):
+    for key, kind in (('open-effect', 'animations'), ('close-effect', 'animations'), ('open-effect', 'minimize'), ('close-effect', 'minimize'),
+                      ('minimize-effect', 'minimize'), ('screen-effect', 'screens')):
         value = settings.get(apply.DECK + key, '').strip("'")
         if (kind, value) in renamed:
             settings[apply.DECK + key] = f"'{renamed[kind, value]}'"

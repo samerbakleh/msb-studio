@@ -12,8 +12,9 @@ from studio.colours import is_colour  # noqa: E402
 CYAN, GREEN, YELLOW, RED, DIM, RESET = (f'\033[{code}m' for code in (36, 32, 33, 31, 90, 0))
 
 # command: kind in the library
-KINDS = {'look': 'looks', 'theme': 'themes', 'wallpaper': 'wallpapers', 'open': 'animations', 'close': 'animations', 'screen': 'screens',
+KINDS = {'look': 'looks', 'theme': 'themes', 'wallpaper': 'wallpapers', 'open': 'animations', 'close': 'animations', 'minimize': 'minimize', 'motion': 'motions', 'screen': 'screens',
          'palette': 'palettes', 'prompt': 'prompts', 'buttons': 'buttons', 'icons': 'icons', 'cursor': 'cursors', 'font': 'fonts'}
+MOMENTS = ('open', 'close', 'minimize')
 
 EXCUSES = [
     'It works on my machine.', 'It is always DNS.', 'The cache needs time to believe in itself.',
@@ -49,13 +50,13 @@ def show(kind):
 def use(kind, name):
     if kind == 'theme' and is_colour(name):
         apply.own_colour(name)
-    elif kind in ('open', 'close') and name in ('none', 'random'):
+    elif kind in MOMENTS and name in ('none', 'random'):
         apply.animation(name, kind)
     else:
-        item = library.get(KINDS[kind], name)
+        item = library.get(KINDS[kind], name) or (library.get('minimize', name) if kind in MOMENTS else None)
         if not item:
             sys.exit(f"{RED}No {kind} '{name}'.{RESET} See: deck list {kind}")
-        apply.APPLY[KINDS[kind]](item, *([kind] if kind in ('open', 'close') else []))
+        apply.APPLY[KINDS[kind]](item, *([kind] if kind in MOMENTS else []))
     print(f'{GREEN}done{RESET} {kind} {name}')
 
 

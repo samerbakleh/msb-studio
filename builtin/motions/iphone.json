@@ -1,0 +1,15 @@
+{
+  "title": "آيفون",
+  "note": "كل نافذة بتطلع من أيقونتها وبترجع عليها",
+  "order": 2,
+  "settings": {
+    "open-effect": "ios-zoom",
+    "close-effect": "ios-zoom",
+    "minimize-effect": "ios-zoom",
+    "effect-duration": 520,
+    "minimize-duration": 520,
+    "motion": "mac",
+    "wobbly": false,
+    "dock-bounce": false
+  }
+}

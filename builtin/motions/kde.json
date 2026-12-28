@@ -1,0 +1,15 @@
+{
+  "title": "KDE Plasma",
+  "note": "نوافذ جيلي ومصباح بيتموّج",
+  "order": 6,
+  "settings": {
+    "open-effect": "kde-glide",
+    "close-effect": "kde-glide",
+    "minimize-effect": "kde-lamp",
+    "effect-duration": 380,
+    "minimize-duration": 560,
+    "motion": "quick",
+    "wobbly": true,
+    "dock-bounce": false
+  }
+}

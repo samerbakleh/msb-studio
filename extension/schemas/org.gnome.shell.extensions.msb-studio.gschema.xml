@@ -15,6 +15,11 @@
     <key name="open-effect" type="s"><default>'hexagons'</default><summary>Effect when a window opens</summary></key>
     <key name="close-effect" type="s"><default>'glitch'</default><summary>Effect when a window closes</summary></key>
     <key name="effect-duration" type="i"><range min="100" max="1500"/><default>450</default><summary>Effect length in milliseconds</summary></key>
+    <key name="minimize-effect" type="s"><default>'none'</default><summary>Effect when a window is minimized and comes back</summary></key>
+    <key name="minimize-duration" type="i"><range min="100" max="1500"/><default>500</default><summary>Length of that effect in milliseconds</summary></key>
+    <key name="motion" type="s"><default>'system'</default><summary>How the whole desktop moves: system, mac, quick or bouncy</summary></key>
+    <key name="wobbly" type="b"><default>false</default><summary>Windows are soft while they are moved</summary></key>
+    <key name="dock-bounce" type="b"><default>false</default><summary>Icons in the dock jump while their app starts</summary></key>
     <key name="screen-effect" type="s"><default>'rain'</default><summary>Full screen effect</summary></key>
     <!-- Bar -->
     <key name="bar-side" type="s"><default>'left'</default><summary>left or right</summary></key>

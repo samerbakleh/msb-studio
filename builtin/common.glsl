@@ -34,3 +34,50 @@ float glyph(vec2 cell, vec2 inside, float change) {
         return 0.0;
     return step(0.5, hash(cell * 3.7 + dot_ * 1.3 + change));
 }
+
+// ---- for effects that fly between the window and its icon in the dock ----
+// They draw on the whole monitor. The code is always written as if the dock were at the bottom.
+uniform vec4 uWindow;       // x, y, width, height
+uniform vec4 uIcon;
+uniform float uSide;        // where the dock is: 0 bottom, 1 top, 2 left, 3 right
+uniform float uOpening;     // 1 when the window comes, 0 when it goes
+
+vec2 spin(vec2 p) {
+    return uSide < 0.5 ? p : uSide < 1.5 ? vec2(p.x, 1.0 - p.y) : uSide < 2.5 ? vec2(p.y, 1.0 - p.x) : p.yx;
+}
+
+vec2 unspin(vec2 p) {
+    return uSide < 0.5 ? p : uSide < 1.5 ? vec2(p.x, 1.0 - p.y) : uSide < 2.5 ? vec2(1.0 - p.y, p.x) : p.yx;
+}
+
+vec2 canvasSize() {
+    return uSide < 1.5 ? uSize : uSize.yx;
+}
+
+// The window's own picture, with 0..1 from its left top corner. Four samples keep it calm when it gets small.
+vec4 pane(vec2 p) {
+    vec2 u = min(fwidth(p), vec2(0.05)) * 0.25 * uWindow.zw;
+    vec2 a = uWindow.xy + p * uWindow.zw;
+    if (max(abs(p.x - 0.5), abs(p.y - 0.5)) > 0.75)     // nothing but the desktop
+        return vec4(0.0);
+    if (max(u.x * canvasSize().x, u.y * canvasSize().y) < 0.3)
+        return window(unspin(a));
+    return 0.25 * (window(unspin(a + u)) + window(unspin(a - u)) + window(unspin(a + vec2(u.x, -u.y))) + window(unspin(a + vec2(-u.x, u.y))));
+}
+
+// The place of the window when it is as small as its icon.
+vec4 landing() {
+    vec2 size = uWindow.zw * min(uIcon.z / uWindow.z, uIcon.w / uWindow.w);
+    return vec4(uIcon.xy + (uIcon.zw - size) * 0.5, size);
+}
+
+float smoothly(float x) {
+    x = clamp(x, 0.0, 1.0);
+    return x * x * x * (x * (x * 6.0 - 15.0) + 10.0);
+}
+
+// How much of the way is done: a soft spring on arrival, an even start when leaving.
+float arrived() {
+    float p = uProgress;
+    return uOpening > 0.5 ? 1.0 - (1.0 + 8.0 * p) * exp(-8.0 * p) * (1.0 - p) : smoothly(p);
+}

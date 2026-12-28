@@ -3,5 +3,6 @@
   "name": "MSB Studio",
   "description": "Themes, window animations, live stats, smart alerts and hacker toys. Everything is set in MSB Studio.",
   "shell-version": ["50"],
+  "version-name": "2",
   "settings-schema": "org.gnome.shell.extensions.msb-studio"
 }

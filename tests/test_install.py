@@ -1,5 +1,6 @@
 """Installing, updating and removing, in a throwaway home folder."""
 import hashlib
+import os
 import subprocess
 import sys
 import unittest
@@ -34,7 +35,11 @@ class Install(unittest.TestCase):
         before = snapshot()
 
         self.assertIn('Installed', run('install.py', '--terminal'))
-        self.assertIn('Updated', run('install.py', '--terminal'))
+        # A running shell reads this file straight from the disk, and dies if it is written over instead of replaced.
+        settings = install.EXTENSION / 'schemas/gschemas.compiled'
+        with settings.open('rb') as in_use:
+            self.assertIn('Updated', run('install.py', '--terminal'))
+            self.assertFalse(os.path.samestat(os.fstat(in_use.fileno()), settings.stat()))
         self.assertEqual(read(install.ENABLED), f"['other@test', '{install.UUID}']")
         self.assertEqual((paths.HOME / '.bashrc').read_text(), 'alias mine=ls\n' + install.BASHRC_LINE)
 

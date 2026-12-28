@@ -1,0 +1,15 @@
+{
+  "title": "ويندوز 11",
+  "note": "سريع ونضيف",
+  "order": 3,
+  "settings": {
+    "open-effect": "windows-rise",
+    "close-effect": "windows-rise",
+    "minimize-effect": "windows-drop",
+    "effect-duration": 300,
+    "minimize-duration": 360,
+    "motion": "quick",
+    "wobbly": false,
+    "dock-bounce": false
+  }
+}

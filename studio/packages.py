@@ -1,9 +1,12 @@
 """Installs well-known extras from the system's own packages and from extensions.gnome.org."""
+import json
 import re
 import shutil
 import subprocess
 
 from gi.repository import Gio, GLib
+
+from . import paths
 
 SHELL = ('org.gnome.Shell.Extensions', '/org/gnome/Shell/Extensions', 'org.gnome.Shell.Extensions')
 
@@ -37,6 +40,19 @@ def extensions():
         return set(answer.unpack()[0])
     except GLib.Error:
         return set()
+
+
+def needs_login():
+    """The shell loads the extension at login. After an update the old one still runs, and does not know the new effects."""
+    folder = paths.DATA / 'gnome-shell/extensions/msb-studio@local'
+    try:
+        installed = json.loads((folder / 'metadata.json').read_text())
+        answer = Gio.bus_get_sync(Gio.BusType.SESSION).call_sync(*SHELL, 'GetExtensionInfo', GLib.Variant('(s)', (folder.name,)), None,
+                                                                 Gio.DBusCallFlags.NONE, 3000, None)
+        running = answer.unpack()[0]
+    except (GLib.Error, OSError, ValueError):
+        return False    # no shell to ask
+    return running.get('version-name') != installed.get('version-name')
 
 
 def install_extension(uuid, done):

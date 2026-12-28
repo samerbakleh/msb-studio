@@ -33,10 +33,10 @@ class Desktop(unittest.TestCase):
         subprocess.run([sys.executable, 'install.py', '--terminal'], cwd=paths.APP, check=True, capture_output=True)
         window = paths.HOME / 'window.py'
         window.write_text(WINDOW)
-        effects = sorted(path.stem for path in (paths.APP / 'builtin/animations').glob('*.glsl'))
+        effects, flights = (sorted(path.stem for path in (paths.APP / 'builtin' / kind).glob('*.glsl')) for kind in ('animations', 'minimize'))
 
         result = subprocess.run(['gnome-shell', '--headless', '--wayland-display=studio-test', '--virtual-monitor', '1280x800'],
-                                env={**os.environ, 'EFFECTS': ' '.join(effects), 'WINDOW': f'{sys.executable} {window}'},
+                                env={**os.environ, 'EFFECTS': ' '.join(effects), 'FLIGHTS': ' '.join(flights), 'WINDOW': f'{sys.executable} {window}'},
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
         self.assertEqual(result.returncode, 0, result.stdout[-1500:])
-        self.assertIn(f'RESULT played={len(effects)} left=0', result.stdout)
+        self.assertIn(f'RESULT effects={len(effects)} left=0 fine=true', result.stdout)

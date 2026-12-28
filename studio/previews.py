@@ -23,12 +23,15 @@ ICON_NAMES = ('folder', 'user-home', 'utilities-terminal', 'web-browser', 'syste
 CURSOR_NAMES = ('left_ptr', 'hand2', 'xterm', 'watch', 'crosshair', 'fleur')
 
 
+MOVING = (*library.SHADER_KINDS, 'motions')
+
+
 def picture_for(item, accent='#38B4C5'):
     """The finished picture. Can take seconds the first time, so call it from a worker thread."""
     path = Path(item.path)
     stamp = path.stat().st_mtime_ns if path.exists() else 0
-    key = hashlib.sha1(f'2{item.kind}{item.name}{path}{stamp}{json.dumps(item.data, sort_keys=True)}{accent if item.kind in ("animations", "screens") else ""}'.encode()).hexdigest()
-    moving = item.kind in library.SHADER_KINDS
+    key = hashlib.sha1(f'2{item.kind}{item.name}{path}{stamp}{json.dumps(item.data, sort_keys=True)}{accent if item.kind in MOVING else ""}'.encode()).hexdigest()
+    moving = item.kind in MOVING
     out = paths.CACHE / ('drafts' if item.name == 'draft' else 'previews') / f'{key}.{"webp" if moving else "png"}'
     if not out.exists():
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -64,6 +67,15 @@ def _shader(item, out, accent):
     result = render_shader(item.kind, item.path, out, accent)
     if not result['ok']:
         raise RuntimeError(result['error'])
+
+
+def _motion(item, out, accent):
+    """A pack is shown with its most special part."""
+    settings = item.data.get('settings', {})
+    chosen = library.get('minimize', settings.get('minimize-effect')) or library.get('animations', settings.get('open-effect'))
+    if not chosen:
+        raise RuntimeError('ما فيه حركات.')
+    _shader(chosen, out, accent)
 
 
 def _cover(path, width=W, height=H):
@@ -250,7 +262,7 @@ def _font(item, out, _accent):
                  + row(176, 20, '#9fb0bb', 'O0o  l1I  {[()]}') + row(214, 20, '#e6edf1', 'The quick brown fox'), W, H).convert('RGB').save(out)
 
 
-DRAW = {'looks': _look, 'themes': _theme, 'wallpapers': _wallpaper, 'animations': _shader, 'screens': _shader, 'grub': _grub, 'palettes': _palette,
+DRAW = {'looks': _look, 'themes': _theme, 'wallpapers': _wallpaper, 'animations': _shader, 'minimize': _shader, 'motions': _motion, 'screens': _shader, 'grub': _grub, 'palettes': _palette,
         'prompts': _prompt, 'buttons': _buttons, 'icons': _icons, 'cursors': _cursor, 'fonts': _font}
 
 

@@ -12,6 +12,7 @@ from . import importers, paths  # noqa: E402
 from .editors import AskText, CodeDialog  # noqa: E402
 from .gallery import PAGES, Gallery  # noqa: E402
 from .settings_pages import EXTRA_PAGES  # noqa: E402
+from .motion_page import MotionGallery  # noqa: E402
 from .wallpaper_page import WallpaperGallery  # noqa: E402
 from .widgets import accent_in_use, in_background  # noqa: E402
 
@@ -94,7 +95,7 @@ class StudioWindow(Adw.ApplicationWindow):
 
     def open(self, name):
         if name not in self.pages:
-            gallery = WallpaperGallery if name == 'wallpapers' else Gallery
+            gallery = {'wallpapers': WallpaperGallery, 'animations': MotionGallery}.get(name, Gallery)
             self.pages[name] = gallery(self, name) if name in PAGES else EXTRA_PAGES[name][2](self)
             self.stack.add_named(self.pages[name], name)
         self.stack.set_visible_child_name(name)
@@ -157,7 +158,7 @@ class StudioWindow(Adw.ApplicationWindow):
 
     def added(self, items):
         """Shows new things on their page."""
-        kinds = list(dict.fromkeys(item.kind for item in items))
+        kinds = list(dict.fromkeys('animations' if item.kind in ('minimize', 'motions') else item.kind for item in items))
         for kind in kinds:
             if kind in self.pages:
                 self.pages[kind].reload()

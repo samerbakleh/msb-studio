@@ -18,7 +18,10 @@ Themes, window animations, boot screens, terminal prompts, live stats, and a hea
 | **Looks** | One click changes everything together: theme, wallpaper, effects, prompt. Save your own. |
 | **Themes** | 26 built in, with Catppuccin, Dracula, Nord, Gruvbox, Tokyo Night, Rosé Pine and other favourites in their own terminal colours. Make one from a single colour or from your wallpaper. Colours the bar, menus, apps, icons and the terminal. |
 | **Wallpapers** | Your own pictures, 14 kinds of drawings in the colours of any theme at 4K, and a search on wallhaven.cc. |
-| **Window animations** | 25 shader effects for opening and closing windows. Hover a card to watch it. |
+| **Motion packs** | One click changes how everything moves: Mac, iPhone, Windows 11, Windows 7, Android, KDE, Hyprland or Galaxy. |
+| **Minimize effects** | 8 effects that fly into the app's own icon in the dock, like the Mac's genie. You can call a window back halfway. |
+| **Smooth desktop** | Softer maximizing, workspaces and menus, jelly windows, and icons that jump while their app starts. |
+| **Window animations** | 32 shader effects for opening and closing windows. Hover a card to watch it. |
 | **Full screen effects** | Matrix rain, tunnel, radar and more, on a shortcut. |
 | **Boot screens** | 13 GRUB designs, photographed in a small virtual machine before you install one. |
 | **Terminal** | Colours and 14 prompts with git status, or write your own. |
@@ -145,7 +148,7 @@ This puts back the settings and files from before the first installation. Add `-
 
 ## Make your own
 
-Use the **+** button on any page, or put a file in `~/.local/share/msb-studio-library/` under `themes/`, `animations/`, `screens/`, `prompts/`, `buttons/` or `looks/`. Copy one from [`builtin/`](builtin) as a start.
+Use the **+** button on any page, or put a file in `~/.local/share/msb-studio-library/` under `themes/`, `animations/`, `minimize/`, `motions/`, `screens/`, `prompts/`, `buttons/` or `looks/`. Copy one from [`builtin/`](builtin) as a start.
 
 A theme is four colours:
 

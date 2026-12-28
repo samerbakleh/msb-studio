@@ -138,6 +138,28 @@ def animation(item, moment='open'):
     return Undo(write({f'{DECK}{moment}-effect': quote(item if isinstance(item, str) else item.name)}))
 
 
+# What a motion pack may change, with the type of each value.
+MOTION_SETTINGS = {
+    DECK + 'open-effect': 's', DECK + 'close-effect': 's', DECK + 'minimize-effect': 's', DECK + 'effect-duration': 'i',
+    DECK + 'minimize-duration': 'i', DECK + 'motion': 's', DECK + 'wobbly': 'b', DECK + 'dock-bounce': 'b',
+}
+
+
+def _motion_values(item):
+    """The settings of a pack as dconf text."""
+    values = {}
+    for key, value in item.data.get('settings', {}).items():
+        kind = {str: 's', bool: 'b', int: 'i'}.get(type(value))
+        if kind and MOTION_SETTINGS.get(DECK + key) == kind:
+            values[DECK + key] = quote(value) if kind == 's' else str(value).lower()
+    return values
+
+
+def motion(item, _moment=None):
+    """All movements at once: open, close, minimize, and how the desktop feels."""
+    return Undo(write(_motion_values(item)))
+
+
 def screen(item):
     return Undo(write({DECK + 'screen-effect': quote(item.name)}))
 
@@ -207,7 +229,7 @@ def look(item):
 
 # What a look may change, with the type of each value. Anything else in an imported look is ignored.
 LOOK_SETTINGS = {
-    DECK + 'open-effect': 's', DECK + 'close-effect': 's', DECK + 'effect-duration': 'i', DECK + 'screen-effect': 's',
+    **MOTION_SETTINGS, DECK + 'screen-effect': 's',
     DECK + 'surface-opacity': 'i', DECK + 'corner-radius': 'i', DECK + 'bar-side': 's',
     INTERFACE + 'icon-theme': 's', INTERFACE + 'cursor-theme': 's', INTERFACE + 'font-name': 's', INTERFACE + 'monospace-font-name': 's',
     PTYXIS + 'font-name': 's', DOCK + 'dash-max-icon-size': 'i', DOCK + 'dock-position': 's', DOCK + 'dock-fixed': 'b',
@@ -240,7 +262,7 @@ def current_look(title, message=''):
     return library.save_json('looks', library.free_name('looks', title), json.loads(json.dumps(data)))
 
 
-APPLY = {'looks': look, 'themes': theme, 'wallpapers': wallpaper, 'animations': animation, 'screens': screen, 'palettes': palette,
+APPLY = {'looks': look, 'themes': theme, 'wallpapers': wallpaper, 'animations': animation, 'minimize': animation, 'motions': motion, 'screens': screen, 'palettes': palette,
          'prompts': prompt, 'buttons': button_style, 'icons': icons, 'cursors': cursor, 'fonts': font}
 
 
@@ -253,9 +275,13 @@ def in_use(kind, target=None):
         return read_string((INTERFACE + 'font-name') if target == 'system' else (PTYXIS + 'font-name')).rsplit(' ', 1)[0]
     if kind == 'palettes':
         return read_string(ptyxis_profile() + 'palette') if ptyxis_profile() else ''
+    if kind == 'motions':
+        return next((item.name for item in library.items('motions')
+                     if all(read(path) == value for path, value in _motion_values(item).items())), '')
     path, default = {
         'looks': (DECK + 'look', ''), 'themes': (DECK + 'theme', 'msb'), 'screens': (DECK + 'screen-effect', 'rain'),
         'animations': (f'{DECK}{target or "open"}-effect', 'glitch' if target == 'close' else 'hexagons'),
+        'minimize': (f'{DECK}{target or "minimize"}-effect', 'none'),
         'prompts': (DECK + 'prompt-style', 'msb'), 'buttons': (DECK + 'button-style', 'circles'),
         'icons': (INTERFACE + 'icon-theme', 'Yaru'), 'cursors': (INTERFACE + 'cursor-theme', 'Yaru'), 'grub': (DECK + 'grub', ''),
     }[kind]

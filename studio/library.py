@@ -14,8 +14,8 @@ from .colours import palette_from_theme, read_palette
 from .shaders import title_of
 
 IMAGES = {'.png', '.jpg', '.jpeg', '.webp'}
-JSON_KINDS = ('looks', 'themes', 'prompts', 'buttons')
-SHADER_KINDS = ('animations', 'screens')
+JSON_KINDS = ('looks', 'themes', 'prompts', 'buttons', 'motions')
+SHADER_KINDS = ('animations', 'screens', 'minimize')
 
 
 @dataclass

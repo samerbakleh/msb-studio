@@ -1,0 +1,15 @@
+{
+  "title": "Hyprland",
+  "note": "نطة نابضة بكل شي",
+  "order": 7,
+  "settings": {
+    "open-effect": "hypr-pop",
+    "close-effect": "hypr-pop",
+    "minimize-effect": "kde-squash",
+    "effect-duration": 450,
+    "minimize-duration": 420,
+    "motion": "bouncy",
+    "wobbly": false,
+    "dock-bounce": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "ماك",
+  "note": "مصباح سحري، ظهور ناعم، والأيقونة بتنط",
+  "order": 1,
+  "settings": {
+    "open-effect": "mac-pop",
+    "close-effect": "mac-pop",
+    "minimize-effect": "mac-genie",
+    "effect-duration": 420,
+    "minimize-duration": 560,
+    "motion": "mac",
+    "wobbly": false,
+    "dock-bounce": true
+  }
+}

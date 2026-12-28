@@ -7,7 +7,10 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {SmartAlerts} from './lib/alerts.js';
 import {DeckIndicator} from './lib/bar.js';
+import {DockBounce} from './lib/dock.js';
 import {WindowAnimator} from './lib/effects.js';
+import {Motion} from './lib/motion.js';
+import {WobblyWindows} from './lib/wobbly.js';
 import {STUDIO, currentTheme, names, title, toRgb} from './lib/library.js';
 import {showIntro, showScreen} from './lib/show.js';
 import {Styler} from './lib/styler.js';
@@ -28,6 +31,8 @@ export default class MsbStudio extends Extension {
             nextTheme: () => this._deck('theme', next(names('themes', '.json'), this._settings.get_string('theme')), 'themes'),
             settings: () => this._start(`${STUDIO}/msb-studio`),
             preview: () => this._animator.preview(global.display.focus_window),
+            'preview-close': () => this._animator.preview(global.display.focus_window, 'close'),
+            'preview-minimize': () => this._animator.preview(global.display.focus_window, 'minimize'),
             reload: () => this._styler.reload(),
         };
 
@@ -37,8 +42,13 @@ export default class MsbStudio extends Extension {
         this._animator = new WindowAnimator(this._settings, () => this._accent(), () => this._alerts.savingPower);
         this._animator.enable();
         this._addIndicator();
+        this._setMotion();
+        this._setExtras();
 
         this._handlers = [
+            this._settings.connect('changed::motion', () => this._setMotion()),
+            this._settings.connect('changed::wobbly', () => this._setExtras()),
+            this._settings.connect('changed::dock-bounce', () => this._setExtras()),
             this._settings.connect('changed::bar-side', () => this._addIndicator()),
             this._settings.connect('changed::command', () => this._runCommand()),
         ];
@@ -70,7 +80,11 @@ export default class MsbStudio extends Extension {
         this._background.disconnect(this._backgroundHandler);
         this._overlay?.close(false);
         this._indicator?.destroy();
+        this._wobbly?.destroy();
+        this._bounce?.destroy();
         this._animator.disable();
+        this._motion.destroy();
+        this._wobbly = this._bounce = this._motion = null;
         this._alerts.destroy();
         this._styler.disable();
         this._indicator = this._animator = this._alerts = this._styler = this._background = this._settings = null;
@@ -78,6 +92,18 @@ export default class MsbStudio extends Extension {
 
     _accent() {
         return toRgb(currentTheme(this._settings).accent).map(value => value / 255);
+    }
+
+    _setMotion() {
+        this._motion?.destroy();
+        this._motion = new Motion(this._settings.get_string('motion'));
+    }
+
+    _setExtras() {
+        this._wobbly?.destroy();
+        this._wobbly = this._settings.get_boolean('wobbly') ? new WobblyWindows(() => this._accent()) : null;
+        this._bounce?.destroy();
+        this._bounce = this._settings.get_boolean('dock-bounce') ? new DockBounce() : null;
     }
 
     _addIndicator() {
@@ -90,7 +116,7 @@ export default class MsbStudio extends Extension {
     // The studio writes "rain|123" to run actions.rain. The number makes every request a change.
     _runCommand() {
         const name = this._settings.get_string('command').split('|')[0];
-        if (['rain', 'intro', 'settings', 'preview', 'reload'].includes(name))
+        if (['rain', 'intro', 'settings', 'preview', 'preview-close', 'preview-minimize', 'reload'].includes(name))
             this._actions[name]();
     }
 

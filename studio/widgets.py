@@ -38,10 +38,10 @@ def texture(image):
     return Gdk.MemoryTexture.new(image.width, image.height, Gdk.MemoryFormat.R8G8B8, GLib.Bytes.new(image.tobytes()), image.width * 3)
 
 
-def load_still(path):
+def load_still(path, frame=None):
     with Image.open(path) as image:
         if getattr(image, 'n_frames', 1) > 1:
-            image.seek(int((image.n_frames - 1) * STILL_FRAME))
+            image.seek(min(frame, image.n_frames - 1) if frame else int((image.n_frames - 1) * STILL_FRAME))
         return texture(image)
 
 
@@ -88,7 +88,7 @@ class Card(Gtk.FlowBoxChild):
         self.set_child(box)
         self.update_property([Gtk.AccessibleProperty.LABEL], [item.title])
 
-        if item.kind in library.SHADER_KINDS:
+        if item.kind in previews.MOVING:
             pointer = Gtk.EventControllerMotion()
             pointer.connect('enter', lambda *_: self._play())
             pointer.connect('leave', lambda *_: self._stop())
@@ -100,7 +100,8 @@ class Card(Gtk.FlowBoxChild):
 
     def _prepare(self, accent):
         path = previews.picture_for(self.item, accent)
-        return path, load_still(path)
+        # In the middle of a flight to the dock there is no window to see.
+        return path, load_still(path, frame=7 if self.item.kind in ('minimize', 'motions') else None)
 
     def _show(self, result):
         self._path, still = result
@@ -117,7 +118,7 @@ class Card(Gtk.FlowBoxChild):
         if not self._path or self._player:
             return
         frames, duration = load_frames(self._path)
-        hold = 8 if self.item.kind == 'animations' else 0  # rest a moment on the finished window
+        hold = 8 if self.item.kind != 'screens' else 0  # rest a moment on the finished window
         order, step = frames + [frames[-1]] * hold, [0]
 
         def tick():

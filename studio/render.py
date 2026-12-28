@@ -15,8 +15,9 @@ from PIL import Image, ImageDraw
 from .shaders import ShaderError, full_program
 
 SIZE = (400, 250)
-FRAMES = {'animations': 24, 'screens': 40}
-FRAME_MS = {'animations': 45, 'screens': 70}
+FRAMES = {'animations': 24, 'screens': 40, 'minimize': 36}
+FRAME_MS = {'animations': 45, 'screens': 70, 'minimize': 40}
+WINDOW, ICON = (90, 28, 220, 137), (246, 218, 22, 22)     # a small desktop for the effects that fly to the dock
 FULL_SIZE = (1920, 1080)
 SLOW_MS, TOO_SLOW_MS = 14, 120
 
@@ -102,6 +103,9 @@ class Renderer:
         self.picture = gl.texture(picture.size, picture.tobytes())
         self.uniform('uAccent', *accent)
         self.uniform('uSeed', 0.37)
+        self.uniform('uOpening', 1.0)
+        for name, box in (('uWindow', WINDOW), ('uIcon', ICON)):
+            self.uniform(name, *(value / SIZE[i % 2] for i, value in enumerate(box)))
         self.targets = {}
 
     def uniform(self, name, *values):
@@ -148,23 +152,46 @@ def sample_window(accent):
     return image
 
 
-def backdrop(accent):
+def small_desktop(accent):
+    """The fake window on its place on a desktop, for the effects that fly to the dock."""
+    window = sample_window(accent).crop((46, 30, SIZE[0] - 46, SIZE[1] - 30)).resize(WINDOW[2:], Image.LANCZOS)
+    image = Image.new('RGBA', SIZE, (0, 0, 0, 0))
+    image.paste(window, WINDOW[:2])
+    return image
+
+
+def backdrop(accent, dock=False):
     base = np.array((14, 22, 30), np.float32)
     glow = np.linspace(0, 1, SIZE[1])[:, None, None] * np.array(accent, np.float32) * 46
-    return np.broadcast_to(base + glow, (SIZE[1], SIZE[0], 3))
+    behind = np.broadcast_to(base + glow, (SIZE[1], SIZE[0], 3))
+    if not dock:
+        return behind
+    image = Image.fromarray(behind.astype(np.uint8))
+    draw = ImageDraw.Draw(image, 'RGBA')
+    x, y, size, _ = ICON
+    draw.rounded_rectangle((x - 128, y - 5, x + size + 34, y + size + 5), 9, (255, 255, 255, 38))
+    for i in range(-4, 2):
+        colour = tuple(round(v * 255) for v in accent) + (255,) if i == 0 else (255, 255, 255, 70)
+        draw.rounded_rectangle((x + i * 29, y, x + i * 29 + size, y + size), 6, colour)
+    return np.asarray(image, np.float32)
 
 
 def main(kind, source_path, out_path, colour):
     source = open(source_path, encoding='utf-8').read()
     accent = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-    picture = sample_window(accent)
+    picture = small_desktop(accent) if kind == 'minimize' else sample_window(accent)
     renderer = Renderer(source, picture, accent)
-    behind = backdrop(accent)
+    behind = backdrop(accent, dock=kind == 'minimize')
 
     count, frames = FRAMES[kind], []
     for i in range(count):
         if kind == 'animations':
             renderer.draw(SIZE, i / (count - 1))
+        elif kind == 'minimize':    # goes, rests a moment and comes back
+            half = count // 2
+            going = i < half
+            renderer.uniform('uOpening', 0.0 if going else 1.0)
+            renderer.draw(SIZE, 1 - i / (half - 3) if i < half - 2 else 0.0 if going else (i - half) / (half - 1))
         else:
             renderer.draw(SIZE, 1.0, 2 + i * FRAME_MS[kind] / 1000)
         pixels = renderer.pixels(SIZE)
@@ -172,7 +199,7 @@ def main(kind, source_path, out_path, colour):
         frames.append(Image.fromarray(mixed.clip(0, 255).astype(np.uint8)))
 
     warnings = []
-    if kind == 'animations':
+    if kind != 'screens':
         # The last frame has to be the untouched window, or it would jump at the end.
         if np.abs(pixels - np.asarray(picture, np.float32)).mean() > 3:
             warnings.append('jump')

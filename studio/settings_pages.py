@@ -35,7 +35,8 @@ def bar_page(_window):
     number_row(bar, deck, 'corner-radius', 'تدوير الزوايا', 0, 30, 1)
 
     motion = group(page, 'الحركة')
-    number_row(motion, deck, 'effect-duration', 'مدة حركة النوافذ (ميلي ثانية)', 100, 1500, 50)
+    number_row(motion, deck, 'effect-duration', 'مدة الفتح والتسكير (ميلي ثانية)', 100, 1500, 50)
+    number_row(motion, deck, 'minimize-duration', 'مدة التصغير والرجوع (ميلي ثانية)', 100, 1500, 50)
     switch_row(motion, deck, 'login-show', 'مقدمة هكرية بعد تسجيل الدخول', 'أي زر بيتخطاها')
 
     colour = group(page, 'الألوان')

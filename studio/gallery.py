@@ -12,7 +12,7 @@ PAGES = {
     'looks': ('إطلالات كاملة', 'starred-symbolic', 'كبسة وحدة بتغيّر كل شي سوا: الثيم والحركات والتيرمنال. وفيك تحفظ شكلك الحالي.'),
     'themes': ('الثيمات', 'preferences-desktop-appearance-symbolic', 'ألوان البار والقوائم والأيقونات والتيرمنال والخلفية.'),
     'wallpapers': ('الخلفيات', 'preferences-desktop-wallpaper-symbolic', 'خلفياتك، ورسومات بألوان أي ثيم، وبحث بالنت.'),
-    'animations': ('حركات النوافذ', 'media-playback-start-symbolic', 'مرّر الماوس لتشوف الحركة، واكبس لتختارها.'),
+    'animations': ('حركات النوافذ', 'media-playback-start-symbolic', 'مرّر الماوس لتشوف الحركة، واكبس لتختارها. الطقم بيغيّرهن كلهن سوا.'),
     'screens': ('شاشات هكرات', 'video-display-symbolic', 'بتغطي كل الشاشة مع Super+F10، وأي زر بيسكّرها.'),
     'grub': ('شاشة الإقلاع GRUB', 'computer-symbolic', 'الصور من GRUB حقيقي شغال بجهاز وهمي. اكبس لتركّب.'),
     'palettes': ('ألوان التيرمنال', 'utilities-terminal-symbolic', 'بيقبل ملفات Windows Terminal وiTerm وPtyxis.'),
@@ -22,7 +22,7 @@ PAGES = {
     'cursors': ('مؤشر الماوس', 'input-mouse-symbolic', 'نزّل ملف من gnome-look واسحبه لهون.'),
     'fonts': ('الخطوط', 'preferences-desktop-font-symbolic', 'خطوط الكود بالأول. اسحب ملف ttf أو otf ليصير عندك.'),
 }
-TARGETS = {'animations': (('open', 'لما يفتح التطبيق'), ('close', 'لما يتسكر')), 'fonts': (('terminal', 'للتيرمنال'), ('system', 'لكل النظام'))}
+TARGETS = {'animations': (('packs', 'أطقم جاهزة'), ('open', 'الفتح'), ('close', 'التسكير'), ('minimize', 'التصغير')), 'fonts': (('terminal', 'للتيرمنال'), ('system', 'لكل النظام'))}
 
 SHOPS = ('icons', 'cursors', 'fonts', 'grub')      # the discover page has a part for these
 
@@ -73,9 +73,6 @@ class Gallery(Gtk.Box):
             yield tool('اكتشف المشهور', lambda: self.window.discover(self.kind))
         if self.kind == 'wallpapers':
             yield tool('لوّن النظام منها', lambda: self.window.run(apply.colours_from_wallpaper, 'أخدت الألوان من الخلفية'), True)
-        if self.kind == 'animations':
-            yield tool('مفاجأة كل مرة', lambda: self._apply_named('random', 'كل مرة حركة مختلفة'))
-            yield tool('بلا حركة', lambda: self._apply_named('none', 'رجعت حركة النظام العادية'))
         if self.kind == 'grub':
             yield tool('رجّع GRUB القديم', self._undo_grub)
 
@@ -138,16 +135,12 @@ class Gallery(Gtk.Box):
         if self.kind == 'grub':
             self._offer_grub(item)
             return
-        function = apply.APPLY[self.kind]
+        function = apply.APPLY[item.kind]
         work = (lambda: function(item, self.target)) if self.kind in TARGETS else (lambda: function(item))
-        self.window.run(work, f'صار: {item.title}', after=self._preview_motion if self.kind == 'animations' else None)
+        self.window.run(work, f'صار: {item.title}', after=self._after)
 
-    def _preview_motion(self):
-        if self.target == 'open':
-            apply.tell_shell('preview')
-
-    def _apply_named(self, name, message):
-        self.window.run(lambda: apply.animation(name, self.target), message)
+    def _after(self):
+        """Runs when a card was applied."""
 
     def _play_screen(self, item):
         self.window.run(lambda: apply.screen(item), f'صار: {item.title}', after=lambda: apply.tell_shell('rain'))

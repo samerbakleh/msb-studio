@@ -1,0 +1,15 @@
+{
+  "title": "ويندوز 7",
+  "note": "زجاج Aero المايل",
+  "order": 4,
+  "settings": {
+    "open-effect": "aero-tilt",
+    "close-effect": "aero-tilt",
+    "minimize-effect": "mac-scale",
+    "effect-duration": 380,
+    "minimize-duration": 380,
+    "motion": "quick",
+    "wobbly": false,
+    "dock-bounce": false
+  }
+}

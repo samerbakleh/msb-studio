@@ -41,7 +41,8 @@ def full_program(source):
 def convert(source, name):
     """Returns (kind, library source) for our own format, gl-transitions or Shadertoy."""
     if MAIN_MARK in '\n' + source:
-        return ('screens' if 'uTime' in split(source)[1] else 'animations'), source
+        body = split(source)[1]
+        return 'minimize' if 'spin(' in body else 'screens' if 'uTime' in body else 'animations', source
     if re.search(r'\bvec4\s+transition\s*\(', source):
         return 'animations', _from_gl_transition(source, name)
     if re.search(r'\bvoid\s+mainImage\s*\(', source):
@@ -51,7 +52,7 @@ def convert(source, name):
 
 def _rename_clashes(source):
     """Our helper functions have common names, so a clash gets a new name in the imported code."""
-    helpers = set(re.findall(r'^(?:float|vec4)\s+(\w+)\s*\(', COMMON, re.M))
+    helpers = set(re.findall(r'^(?:float|vec2|vec4)\s+(\w+)\s*\(', COMMON, re.M))
     for helper in helpers:
         source = re.sub(rf'\b{helper}\b', f'their_{helper}', source)
     return source

@@ -1,0 +1,15 @@
+{
+  "title": "أندرويد",
+  "note": "ستارة لفوق",
+  "order": 5,
+  "settings": {
+    "open-effect": "android-reveal",
+    "close-effect": "android-reveal",
+    "minimize-effect": "ios-zoom",
+    "effect-duration": 420,
+    "minimize-duration": 460,
+    "motion": "mac",
+    "wobbly": false,
+    "dock-bounce": false
+  }
+}
